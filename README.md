@@ -40,4 +40,6 @@ Confirm contact details, product claims and legal copy before publishing. Any co
 
 ## Vercel
 
-Use repository root `./`. The committed configuration installs all build dependencies with `npm ci --include=dev`, runs `npm run build`, and exports to `out/`. Node.js is pinned to 22.x. No environment variables are required for the website build.
+Use repository root `./`. The committed configuration installs all build dependencies with `npm ci --include=dev`, runs `npm run build`, and lets Vercel detect the Next.js output automatically. Node.js is pinned to 22.x. No environment variables are required for the website build.
+
+On Vercel, leave the Output Directory override disabled, including for static exports. The local static export remains available in `out/`.
