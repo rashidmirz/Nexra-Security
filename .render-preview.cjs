@@ -43,6 +43,17 @@ const { OfferingPage } = require('./components/OfferingPage.tsx');
 const { offerings } = require('./content/offerings.ts');
 const render = (component, props) => require('react-dom/server').renderToStaticMarkup(React.createElement(component,props));
 const localLinks = html => html.replaceAll('"/site/','"').replaceAll('href="/"','href="index.html"');
+// Hosted pages live at /site/<slug>/, while offline previews remain sibling HTML files.
+const hostedLinks = html => html.replace(/\b(href|src|poster|action)="([^\"]+)"/g, (match, attribute, value) => {
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value)) return match;
+  if (attribute === 'href' && /^[a-z-]+\.html(?:#.*)?$/.test(value)) {
+    const [filename, fragment] = value.split('#');
+    const destination = filename === 'index.html' ? '/' : '/site/' + filename.slice(0, -5) + '/';
+    return attribute + '="' + destination + (fragment ? '#' + fragment : '') + '"';
+  }
+  return attribute + '="/site/' + value + '"';
+}).replace(/url\((['"]?)assets\//g, 'url($1/site/assets/');
+
 const tokenCss = fs.readFileSync('app/tokens.css','utf8');
 fs.writeFileSync('public/site/assets/inner-theme.css',fonts+tokenCss+':root{--body:Plex;--display:Chakra}*{box-sizing:border-box}');
 for(const asset of ['products.css','walkthrough.js','inner-theme.css','offerings.css','offerings.js','motion.css','motion.js','site-theme.css','reference.css','stories.css','navigation.js']) fs.copyFileSync('public/site/assets/'+asset,'site/assets/'+asset);
@@ -78,7 +89,7 @@ for(const filename of fs.readdirSync('site').filter(f=>f.endsWith('.html') && f!
   if (!html.includes('assets/navigation.js')) html=html.replace('</body>','<script defer src="assets/navigation.js"></script></body>');
   if (!html.includes('assets/reference.css')) html=html.replace('</head>','<link rel="stylesheet" href="assets/reference.css"></head>');
   fs.writeFileSync('site/'+filename,html);
-  fs.writeFileSync('public/site/'+filename,html);
+  fs.writeFileSync('public/site/'+filename,hostedLinks(html));
 }
 
 // A dedicated, unlinked source scene for the homepage's evidence film.
@@ -91,5 +102,5 @@ const {CatalogPage,catalogPages}=require('./components/ProductCatalog.tsx');
 for(const [slug,definition] of Object.entries(catalogPages)) {
  const styles=['inner-theme','products','offerings','motion','site-theme','stories','reference'].map(name=>'<link rel="stylesheet" href="assets/'+name+'.css">').join('');
  const document='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+definition.name+' | Nexra Security</title><meta name="description" content="'+definition.intro+'"><link rel="icon" href="assets/nexra-mark.svg">'+styles+'</head><body class="off-page"><a class="off-skip" href="#main">Skip to content</a>'+localLinks(render(SiteHeader,{current:slug}))+localLinks(render(CatalogPage,{slug}))+'<script defer src="assets/navigation.js"></script></body></html>';
- fs.writeFileSync('site/'+slug+'.html',document);fs.writeFileSync('public/site/'+slug+'.html',document);
+ fs.writeFileSync('site/'+slug+'.html',document);fs.writeFileSync('public/site/'+slug+'.html',hostedLinks(document));
 }
