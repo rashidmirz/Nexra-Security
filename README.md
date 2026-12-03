@@ -8,7 +8,7 @@ Open `site/index.html` for the portable website preview.
 
 ## Development
 
-Requires Node.js 20 or later.
+Requires Node.js 22.x.
 
 ```sh
 npm ci
@@ -37,3 +37,7 @@ Product diagrams are illustrative. Integration operations vary by connector. Bra
 ## Publishing checklist
 
 Confirm contact details, product claims and legal copy before publishing. Any contact form that needs to deliver submissions requires a configured backend or form service. Production domain settings and hosting are managed separately.
+
+## Vercel
+
+Use repository root `./`. The committed configuration installs all build dependencies with `npm ci --include=dev`, runs `npm run build`, and exports to `out/`. Node.js is pinned to 22.x. No environment variables are required for the website build.
