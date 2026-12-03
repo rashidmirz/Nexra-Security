@@ -2,5 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/site/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/site/:page.html",
+      "destination": "/site/:page/",
+      "permanent": false
+    }
+  ]
 }
