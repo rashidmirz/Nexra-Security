@@ -1,0 +1,241 @@
+[
+  {
+    "id": 1,
+    "title": "Multi-Tenant SaaS and Enterprise Access",
+    "slug": "enterprise",
+    "intro": "",
+    "items": [
+      "Self-service registration and organizations with organization switching",
+      "Parent/child MSSP organizations with tenant-isolated users, assets, findings, credentials and agent data",
+      "Granular role-based access control (RBAC)",
+      "OIDC and SAML single sign-on, plus SCIM provisioning",
+      "Platform API keys, complete audit trail and audit export",
+      "White-label branding, usage metering and entitlement enforcement"
+    ],
+    "visualCaption": "Keep organization access and security data inside explicit tenant boundaries."
+  },
+  {
+    "id": 2,
+    "title": "Asset Inventory and CAASM",
+    "slug": "assets",
+    "intro": "",
+    "items": [
+      "Domains, subdomains, IPs, URLs, applications, repositories, containers and cloud resources in one canonical inventory",
+      "Ownership, groups, tags, business criticality, environment and internet exposure",
+      "CSV and CMDB import/export, asset identity reconciliation and merging",
+      "Asset relationship graph, change detection and inventory history",
+      "DNS, certificate and service discovery with continuous attack-surface monitoring",
+      "Business-service mapping, exposure and attack-path queries",
+      "Out-of-scope controls and policy gates"
+    ],
+    "visualCaption": "Reconcile asset identities, map business services and track changes across the attack surface."
+  },
+  {
+    "id": 3,
+    "title": "Canonical Exposure Management",
+    "slug": "platform",
+    "intro": "Security data from every source lands in one structured record, so teams stop chasing the same issue across tools.",
+    "items": [
+      "One canonical finding model: fingerprinting and deduplication collapse the same vulnerability from multiple engines into a single finding, with every scanner observation and its provenance attached",
+      "Full lifecycle: new, open, mitigated, accepted, false positive, closed and reopened, with history, comments, ownership, due dates and remediation groups",
+      "Scan-aware Smart Close: failed or incomplete rescans can never close a finding, and reintroduced vulnerabilities automatically reopen it",
+      "Risk acceptance with approval and expiry, retest requests and evidence tracking",
+      "Unified exposure view covering native findings, imported scanner results and external security alerts on one screen",
+      "Application-level risk aggregation and attack-path analysis"
+    ],
+    "visualCaption": "Deduplicate observations while retaining each source and its provenance."
+  },
+  {
+    "id": 4,
+    "title": "Native Scanner Execution",
+    "slug": "scanning",
+    "intro": "Run 12 executable scanner adapters through a sandboxed runtime, with native scanning and import support for more than 20 tools and formats.",
+    "items": [
+      "Scheduled and recurring assessments with passive, standard and deep profiles",
+      "Approval-gated active scanning and authenticated scan-secret references",
+      "Sandboxed execution: container isolation, image allow-lists, timeouts, resource limits, controlled environment variables, artifact collection, output sanitization and partial-result recovery",
+      "Scanner job queue with worker health monitoring and recovery",
+      "Postman collection and OpenAPI scope import",
+      "SBOM component impact search and cross-engine canonical deduplication"
+    ],
+    "visualCaption": "Run authorized assessments with isolation, resource limits and partial-result recovery."
+  },
+  {
+    "id": 5,
+    "title": "Risk Prioritization",
+    "slug": "risk",
+    "intro": "Not every finding matters equally. Nexra scores each finding using public vulnerability intelligence and your own asset context, so teams fix what is genuinely dangerous first.",
+    "items": [
+      "Enrichment: CVSS, EPSS (likelihood of exploitation), CISA KEV (actively exploited vulnerabilities) and SSVC decision data, plus exploitability and ransomware context",
+      "Composite risk score weighted by asset criticality, internet exposure, business impact, data classification and industry-specific threat factors",
+      "Configurable per-tenant scoring weights, risk scenarios and business services",
+      "Blast-radius and attack-path context",
+      "Risk trends, stale-score refresh workers and executive metrics",
+      "Cached vulnerability-intelligence records with full source provenance",
+      "SLA policies, escalation records, MTTR and remediation metrics"
+    ],
+    "visualCaption": "Bring vulnerability intelligence and asset context together for remediation decisions."
+  },
+  {
+    "id": 6,
+    "title": "AI Agent Platform",
+    "slug": "ai",
+    "intro": "The AI system is a long-running security worker, not a question-and-answer chatbot. It plans the work, inspects evidence, proposes next steps and keeps humans in control.",
+    "items": [
+      "Custom agent definitions with versioned configurations, selected tools and knowledge collections",
+      "Multi-agent specialist roles: network, web, code, secrets, supply chain, container and cloud, running tasks in parallel",
+      "Durable sessions and runs with checkpointing, interrupted-run recovery, cancellation and task retry",
+      "Workflow stages: planning, reconnaissance, scanning, analysis, attack-path analysis and reporting",
+      "Adaptive loop: inspects evidence, proposes narrowed follow-up actions, validates them against policy and existing approvals, dispatches work, and stops once evidence is sufficient or limits are reached",
+      "Manual, supervised and bounded autonomy modes with time, task, token and cost budgets",
+      "Approval-bound actions with immutable approval payload digests, persistent decision records, rejection reasons and exactly-once execution",
+      "Agent workspaces, files, evidence and records; tenant-specific memory",
+      "Evaluation suites and assurance records",
+      "AI-generated prioritization, attack-path explanations and remediation guidance"
+    ],
+    "visualCaption": "Connect agent work to platform context and governed actions."
+  },
+  {
+    "id": 7,
+    "title": "LLM and RAG Platform",
+    "slug": "ai",
+    "intro": "Connect your preferred model providers and organizational knowledge with tenant-scoped retrieval and approved memory.",
+    "items": [
+      "Providers: Google Gemini, Anthropic, OpenAI, OpenRouter, Azure OpenAI, Ollama and vLLM.",
+      "Bring your own key, provider and model routing, fallback and circuit breaking.",
+      "Knowledge collections, document extraction and chunking, PostgreSQL/pgvector retrieval and optional Dify retrieval.",
+      "Persistent organizational memory: candidates require approval before they are saved.",
+      "Grounded platform search with deterministic database totals, package versions, CVSS provenance and fix availability; explicit uncertainty and outage handling."
+    ],
+    "visualCaption": "Connect language models and knowledge retrieval to the security workflow."
+  },
+  {
+    "id": 8,
+    "title": "Remediation and Automation",
+    "slug": "automation",
+    "intro": "Once a finding exists, Nexra automates the path to a verified fix with two complementary layers.",
+    "items": [
+      "Triggers: finding created or updated, ticket closed, retest, SLA, webhook, manual and cron",
+      "Conditions on severity, risk, KEV status, asset group, environment, criticality and internet exposure",
+      "Actions: ticket creation, owner and CODEOWNERS-based assignment, notifications, remediation grouping, intelligence refresh, retest requests and scheduled retests",
+      "Learned routing suggestions based on ownership, history and workload",
+      "Ticket-status synchronization, retry handling and durable execution records",
+      "Drag-and-drop builder with typed trigger, condition, action, branch, delay and approval nodes",
+      "DAG validation rejects cycles, orphans and unsafe nodes",
+      "Immutable workflow-version snapshots, durable runs and step records",
+      "Stable idempotency keys, worker-restart recovery, suspension on approval or delay, retryable-failure handling",
+      "Dry-run mode, event and cron activation, and full execution history",
+      "Organization-defined workflow states and transition rules with required evidence; findings cannot close without validation",
+      "SLAs by severity, asset type, tier, environment and exposure, with overdue, at-risk and on-track status, escalation and exception handling",
+      "Evidence-based retesting, patch convergence tracking and approval-gated enforcement transactions",
+      "Idempotent action execution with notification and webhook retry queues"
+    ],
+    "visualCaption": "Use versioned workflows, retries and execution records to coordinate remediation."
+  },
+  {
+    "id": 9,
+    "title": "Continuous Validation and Attack Simulation",
+    "slug": "validation",
+    "intro": "",
+    "items": [
+      "Recurring validation schedules with authorization snapshots and target and action budgets",
+      "Attack-simulation technique catalog with campaign definitions, authorization and scheduling",
+      "Evidence hash chains and reproducibility scores",
+      "Admission only after complete scanning and validated proof",
+      "Generic HTTP, DNS, TCP and TLS checks; versioned open-redirect proof contracts with token-bound HTTPS evidence",
+      "Automatic worker execution of supported read-only validations with exactly-once guarantees and explicit reasons when a specialized worker is required"
+    ],
+    "visualCaption": "Retain reproducible evidence and explicit reasons when specialized workers are required."
+  },
+  {
+    "id": 10,
+    "title": "PTaaS and Engagement Management",
+    "slug": "ptaas",
+    "intro": "Penetration testing delivered as a service, with testers and clients collaborating on one platform.",
+    "items": [
+      "Engagement creation, authorized target scoping, rules of engagement and scan approval gates",
+      "Tester assignment and client/tester collaboration, including comments on findings",
+      "Manual finding intake, evidence uploads and vulnerability templates",
+      "Retest cycles with evidence-linked remediation verification",
+      "Engagement checklists, report review and approval, and client-facing status tracking"
+    ],
+    "visualCaption": "Carry scope, findings, evidence and client review through each penetration-test engagement."
+  },
+  {
+    "id": 11,
+    "title": "Compliance and Reporting",
+    "slug": "readiness",
+    "intro": "",
+    "items": [
+      "Control mapping for PCI DSS, ISO 27001, SOC 2, HIPAA and NIST",
+      "Evidence requests and review, control exceptions, inherited controls and auditor workspaces",
+      "Executive dashboards with MTTR, risk trend and SLA metrics; application and portfolio risk views",
+      "HTML, PDF and JSON reports in executive and technical modes, with custom templates",
+      "Scheduled generation and distribution, share links and white-labeled reports",
+      "MSSP portfolio reporting and audit-event exports"
+    ],
+    "visualCaption": "Map evidence to PCI DSS, ISO 27001, SOC 2, HIPAA and NIST controls."
+  },
+  {
+    "id": 12,
+    "title": "SOC and Security Operations",
+    "slug": "soc",
+    "intro": "",
+    "items": [
+      "Security-event ingestion, incident and case management, investigation timelines",
+      "Correlation and threat stories, detection rules and response actions with analyst approval gates",
+      "AI security posture: inventory of models, MCP servers, tools and knowledge sources, plus an AI tool authorization graph",
+      "Prompt and output policy checks, sensitive-data classification, CASB-style policy decisions, DLP and enforcement transactions",
+      "AI cost and action audit trails"
+    ],
+    "visualCaption": "Connect investigation context to response actions with analyst approval gates."
+  },
+  {
+    "id": 13,
+    "title": "Integrations",
+    "slug": "integrations",
+    "intro": "Nexra includes 38 coded integration types. They support different combinations of health testing, inbound sync, normalization, ticket operations, webhooks and outbound actions. Credentials are tenant-specific, encrypted at rest and write-only through the API, and many connectors add scheduled synchronization, failure tracking and retry handling.",
+    "items": [],
+    "visualCaption": "Supported operations vary by connector; credentials remain tenant-specific and encrypted at rest."
+  },
+  {
+    "id": 14,
+    "title": "Extensibility and Developer Access",
+    "slug": "developers",
+    "intro": "",
+    "items": [
+      "REST API and a versioned GraphQL API",
+      "Outbound webhooks with signature handling and delivery records",
+      "Custom connector definitions and executions",
+      "Python SDK foundation",
+      "Saved views and custom dashboards",
+      "Global search across assets, findings, cases, reports and agent runs"
+    ],
+    "visualCaption": "Extend the platform with APIs, connector definitions and traceable webhook delivery."
+  },
+  {
+    "id": 15,
+    "title": "MSSP and Commercial Operations",
+    "slug": "enterprise",
+    "intro": "",
+    "items": [
+      "Parent/child organization model with cross-client portfolio metrics",
+      "Delegated analyst access and per-tenant branding",
+      "Usage counters and quota enforcement",
+      "Partner academy"
+    ],
+    "visualCaption": "Manage client environments with delegated access and cross-client portfolio reporting."
+  },
+  {
+    "id": 16,
+    "title": "Platform Foundations and User Experience",
+    "slug": "platform",
+    "intro": "",
+    "items": [
+      "Infrastructure: PostgreSQL persistence, Redis queues and object-storage support",
+      "Operations: usage metering, notification delivery retries, organization policy controls and comprehensive audit events",
+      "Frontend screens: Dashboard, AI agent, Assessments, Findings and canonical exposures, Remediation, Assets, Attack-surface management, Compliance, Threat intelligence, Automation rules, Durable workflows, Attack simulations, Reports, Scanner jobs, Integrations, Audit logs, and Settings for organization, API keys, webhooks, deliveries and saved views"
+    ],
+    "visualCaption": "Support security operations with persistent records, queued execution and organizational controls."
+  }
+]

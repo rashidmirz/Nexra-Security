@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Jira",
+    "category": "Ticketing and workflow"
+  },
+  {
+    "name": "ServiceNow",
+    "category": "Ticketing and workflow"
+  },
+  {
+    "name": "Azure DevOps",
+    "category": "Ticketing and workflow"
+  },
+  {
+    "name": "Linear",
+    "category": "Ticketing and workflow"
+  },
+  {
+    "name": "DefectDojo",
+    "category": "Ticketing and workflow"
+  },
+  {
+    "name": "GitHub",
+    "category": "Code platforms"
+  },
+  {
+    "name": "GitLab",
+    "category": "Code platforms"
+  },
+  {
+    "name": "Bitbucket",
+    "category": "Code platforms"
+  },
+  {
+    "name": "Slack",
+    "category": "Alerts and notifications"
+  },
+  {
+    "name": "Email",
+    "category": "Alerts and notifications"
+  },
+  {
+    "name": "PagerDuty",
+    "category": "Alerts and notifications"
+  },
+  {
+    "name": "Splunk HEC",
+    "category": "Alerts and notifications"
+  },
+  {
+    "name": "Wazuh",
+    "category": "Detection and endpoint"
+  },
+  {
+    "name": "CrowdStrike",
+    "category": "Detection and endpoint"
+  },
+  {
+    "name": "Zscaler",
+    "category": "Detection and endpoint"
+  },
+  {
+    "name": "Tenable",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Qualys",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Rapid7",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Wiz",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Prisma Cloud",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "AWS Security Hub",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "AWS Inspector",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Azure Defender",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "GCP Security Command Center",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Prowler AWS",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Prowler Azure",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Prowler GCP",
+    "category": "Vulnerability and cloud"
+  },
+  {
+    "name": "Burp DAST",
+    "category": "Application security"
+  },
+  {
+    "name": "SonarQube",
+    "category": "Application security"
+  },
+  {
+    "name": "Snyk",
+    "category": "Application security"
+  },
+  {
+    "name": "Checkmarx",
+    "category": "Application security"
+  },
+  {
+    "name": "Fortify",
+    "category": "Application security"
+  },
+  {
+    "name": "HackerOne",
+    "category": "Bug bounty"
+  },
+  {
+    "name": "Bugcrowd",
+    "category": "Bug bounty"
+  },
+  {
+    "name": "MISP",
+    "category": "Threat intelligence"
+  },
+  {
+    "name": "NVD",
+    "category": "Threat intelligence"
+  },
+  {
+    "name": "LLM providers",
+    "category": "AI and knowledge"
+  },
+  {
+    "name": "Dify",
+    "category": "AI and knowledge"
+  }
+]

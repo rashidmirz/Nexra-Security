@@ -1,0 +1,6 @@
+:root {
+  --bg:#f8f8f8;--alt:#fff;--card:#fff;--line:#d8d8d8;--edge:#c5c5c5;
+  --accent:#EC0000;--hover:#c60000;--hot:#EC0000;--warn:#bd0000;
+  --text:#000000;--muted:#505050;--dim:#686868;
+  --grid:rgba(4,4,4,.06);--shade:rgba(236,0,0,.06);--glass:rgba(255,255,255,.97)
+}
