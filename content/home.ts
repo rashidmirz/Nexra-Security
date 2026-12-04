@@ -23,6 +23,6 @@ export const faq=[
 export const comparison=[
  ["Nexra","A prioritized queue with ownership and retest evidence."],
  ["Consultants","Ask how findings are tracked after the assessment ends."],
- ["Global platforms","Check INR billing, deployment options and local support."],
+ ["Global platforms","Compare deployment options, support coverage and commercial terms."],
  ["Generic AI chatbots","Check source traceability, approvals and evidence retention."]
 ] as const;

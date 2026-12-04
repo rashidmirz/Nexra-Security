@@ -132,7 +132,7 @@ export function OfferingPage({slug}: {slug: string}) {
       <section className="off-section off-related"><div className="off-wrap"><h2>Build the complete picture.</h2>
         <div className="off-related-grid">{offering.related.map(related=><a key={related} href={page(related)}><span>{offerings[related].category}</span><h3>{offerings[related].name}</h3><p>{offerings[related].intro}</p><strong>Explore {offerings[related].name}</strong></a>)}</div>
       </div></section>
-      <section className="off-cta"><div className="off-wrap"><div><h2>{offering.cta}</h2><p>Discuss your environment, coverage and a quote in rupees.</p></div><a className="nx-demo" href={sales}>Contact sales</a></div></section>
+      <section className="off-cta"><div className="off-wrap"><div><h2>{offering.cta}</h2><p>Discuss your environment, coverage and a tailored quote.</p></div><a className="nx-demo" href={sales}>Contact sales</a></div></section>
     </main>
     <SiteFooter/>
   </>;

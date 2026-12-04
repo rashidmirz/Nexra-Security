@@ -296,7 +296,7 @@ export const offerings: Record<string, Offering> = {
     ],
     faqs: [
       ["How should we evaluate the benefits?", "Bring a representative finding and trace it through triage, assignment, remediation and verification. Review how each step fits your current process."],
-      ["How do we get pricing?", "Contact sales for a quote in rupees based on your environment, coverage and support requirements."],
+      ["How do we get pricing?", "Contact sales for a tailored quote based on your environment, coverage and support requirements."],
     ],
     related: ["platform", "compare", "validation"], cta: "See what changes for your team.",
   },
@@ -323,7 +323,7 @@ export const offerings: Record<string, Offering> = {
     detailIntro: "Offerings differ by provider and engagement. Use these questions to compare scope, delivery and evidence.",
     details: [], faqs: [
       ["Can we compare Nexra with our current process?", "Yes. Bring the tools and workflow you use today. The team can walk through the same finding and show where Nexra fits."],
-      ["Can we discuss cost and support together?", "Contact sales to agree platform coverage, expert support and pricing in rupees for your environment."],
+      ["Can we discuss cost and support together?", "Contact sales to agree platform coverage, expert support and pricing for your environment."],
     ],
     related: ["benefits", "platform", "validation"], cta: "Bring your current workflow. Compare the details.",
   },
