@@ -1,4 +1,4 @@
-﻿const fs = require('node:fs');
+const fs = require('node:fs');
 const seo = require('../content/seo.json');
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const urlFor = slug => seo.origin + (slug === 'index' ? '/' : '/site/'+slug+'/');
@@ -15,7 +15,7 @@ for (const folder of ['site','public/site']) {
    .replace(/<script\b[^>]*id="nexra-page-schema"[^>]*>[\s\S]*?<\/script>/gi,'');
   const url = urlFor(slug);
   const graph = [{ '@type':'WebPage','@id':url+'#webpage',url,name:page.title,description:page.description,inLanguage:'en',isPartOf:{'@id':seo.origin+'/#website'},about:{'@id':seo.organization['@id']}}];
-  if (slug !== 'index') graph.push(seo.organization,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:seo.origin+'/'},{'@type':'ListItem',position:2,name:page.title.split(' | ')[0],item:url}]});
+  if (slug !== 'index') graph.push(slug === 'about' ? {...seo.organization, founder:seo.founder} : seo.organization,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:seo.origin+'/'},{'@type':'ListItem',position:2,name:page.title.split(' | ')[0],item:url}]});
   const meta = '<title>'+escape(page.title)+'</title>'+
    '<meta name="description" content="'+escape(page.description)+'">'+
    '<meta name="robots" content="index, follow, max-image-preview:large">'+

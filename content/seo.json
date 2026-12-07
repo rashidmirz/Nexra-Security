@@ -13,7 +13,7 @@
   },
   "pages": {
     "index": {
-      "title": "Cybersecurity & Exposure Management | Nexra Security",
+      "title": "Nexra Security | Cybersecurity & Exposure Management",
       "description": "Nexra Security Pvt Ltd helps enterprise and MSSP teams discover assets, prioritize vulnerabilities, automate remediation and verify fixes in one platform."
     },
     "platform": {
@@ -100,5 +100,15 @@
       "title": "Legal & Website Information | Nexra Security",
       "description": "Read legal and website information for Nexra Security Pvt Ltd and find contact details for questions about the website and platform."
     }
+  },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://www.nexrasecurity.com/site/about/#founder",
+    "name": "Rashid Mirza",
+    "jobTitle": "Founder",
+    "url": "https://www.nexrasecurity.com/site/about/#founder",
+    "sameAs": [
+      "https://www.linkedin.com/in/rashid-mirza-8b4858275/"
+    ]
   }
 }
