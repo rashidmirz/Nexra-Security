@@ -42,4 +42,10 @@ for (const [slug, page] of Object.entries(seo.pages)) {
 assert.equal((sitemap.match(/<loc>/g) || []).length, Object.keys(seo.pages).length);
 assert.ok(robots.includes('Sitemap: ' + seo.origin + '/sitemap.xml'));
 assert.ok(fs.existsSync('out/site/assets/nexra-logo.png'));
+const automation = fs.readFileSync('out/site/automation.html', 'utf8');
+assert.ok(automation.includes('id="cybersecurity-automation-guide"'), 'automation explainer must be exported');
+assert.ok(automation.includes('What is cybersecurity automation?'), 'automation page needs a clear definition');
+assert.ok(automation.includes('What is the difference between cybersecurity automation and SOAR?'), 'automation FAQ must be present');
+assert.equal((automation.match(/id="cybersecurity-automation-guide"/g) || []).length, 1, 'automation guide is not duplicated');
+assert.ok(robots.includes('User-agent: OAI-SearchBot'), 'allow ChatGPT search crawler');
 console.log('PASS: ' + titles.size + ' pages with canonical routes, metadata, structured data, sitemap and robots.');
