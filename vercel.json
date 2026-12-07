@@ -14,5 +14,11 @@
       "destination": "/site/:page/",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/google1c924c4e3e7e3088.html",
+      "destination": "/google1c924c4e3e7e3088/"
+    }
   ]
 }
