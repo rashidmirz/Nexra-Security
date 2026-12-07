@@ -79,6 +79,8 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
     const sync = () => {
         const active = visible && !document.hidden && !reduced.matches;
         root.dataset.motionActive = String(active);
+        if (active && !root.dataset.entered)
+            root.dataset.entered = "true";
         if (!active)
             reset();
     };

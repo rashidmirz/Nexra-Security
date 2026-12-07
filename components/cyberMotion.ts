@@ -13,6 +13,7 @@ export function mountCyberMotion(root: HTMLElement) {
   const sync = () => {
     const active = visible && !document.hidden && !reduced.matches;
     root.dataset.motionActive = String(active);
+    if (active && !root.dataset.entered) root.dataset.entered = "true";
     if (!active) reset();
   };
   root.addEventListener('pointermove', (event) => {

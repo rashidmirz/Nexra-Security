@@ -204,3 +204,34 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 @media(max-width:850px){.nx-cyber-float{animation-name:nx-cyber-cinematic-mobile}.nx-cyber-reflection>span{animation-duration:10s}.nx-cyber-signals{opacity:.65}}
 @keyframes nx-cyber-cinematic-mobile{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.008)}}
 @media(prefers-reduced-motion:reduce){.nx-cyber-reflection,.nx-cyber-motion-stage:before{display:none}.nx-cyber-process>span:after{animation:none!important;display:none}.nx-cyber-float{animation:none!important;transform:none}}
+
+/* Cinematic entrance: readable content arrives first, then the security network opens. */
+.nx-refined-hero{position:relative;isolation:isolate}
+.nx-refined-hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 78% 42%,#ec000007,transparent 42%)}
+.nx-title-line{display:block}
+.nx-refined-hero .nexra-intro-label{animation:nx-copy-arrive .8s cubic-bezier(.16,1,.3,1) both}
+.nx-refined-hero .nx-title-line{animation:nx-title-arrive 1.15s cubic-bezier(.16,1,.3,1) both;animation-delay:.12s}.nx-refined-hero .nx-title-line:nth-child(2){animation-delay:.27s}
+.nx-refined-hero .nexra-hero-description{animation:nx-copy-arrive 1s cubic-bezier(.16,1,.3,1) .42s both}.nx-refined-hero .nexra-hero-actions{animation:nx-copy-arrive .9s cubic-bezier(.16,1,.3,1) .55s both}.nx-refined-hero .nexra-hero-note{animation:nx-copy-arrive .9s cubic-bezier(.16,1,.3,1) .65s both}
+.nx-cyber-sculpture{isolation:isolate;perspective:1400px}
+.nx-cyber-reveal{position:relative;transform-origin:50% 68%;z-index:1}
+[data-entered=true] .nx-cyber-reveal{animation:nx-sculpture-arrive 2.5s cubic-bezier(.16,1,.3,1) both}
+.nx-cyber-orbit-field{position:absolute;inset:-4% -12% 10%;z-index:0;pointer-events:none;opacity:.6;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.nx-cyber-orbit-field svg{width:100%;height:100%;fill:none;stroke:#d5d0ce;stroke-width:.7}.nx-cyber-orbit-field path{stroke:#bf0000;stroke-width:1.6}.nx-cyber-orbit-field circle{fill:#bf0000;stroke:none}
+.nx-orbit-outer,.nx-orbit-inner{transform-origin:500px 395px;animation:nx-orbit-drift 32s linear infinite;animation-play-state:paused}.nx-orbit-inner{animation-duration:38s;animation-direction:reverse;opacity:.5}
+[data-motion-active=true] .nx-orbit-outer,[data-motion-active=true] .nx-orbit-inner{animation-play-state:running}
+.nx-cyber-arrival{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.nx-cyber-arrival span{position:absolute;left:50%;top:50%;width:130px;aspect-ratio:1;border:1px solid #ec00004d;border-radius:50%;opacity:0;transform:translate(-50%,-50%)}
+[data-entered=true] .nx-cyber-arrival span{animation:nx-arrival-wave 2.4s cubic-bezier(.16,1,.3,1) .1s both}
+[data-entered=true] .nx-cyber-arrival span+span{animation-delay:.45s;border-color:#ec000026}
+[data-entered=true] .nx-cyber-sculpture-image{animation:nx-sculpture-focus 2.1s ease-out both}
+[data-entered=true] figcaption{animation:nx-copy-arrive 1s cubic-bezier(.16,1,.3,1) .8s both}
+[data-entered=true] .nx-cyber-reflection>span{animation-delay:-1s}
+@keyframes nx-title-arrive{from{opacity:0;transform:translateY(32px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+@keyframes nx-copy-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nx-sculpture-arrive{0%{opacity:.1;transform:translate3d(55px,75px,-110px) rotateY(-13deg) rotateX(8deg) scale(.84)}60%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) rotateX(0) scale(1)}}
+@keyframes nx-sculpture-focus{0%{filter:brightness(1.3) saturate(.4)}100%{filter:brightness(1) saturate(1)}}
+@keyframes nx-arrival-wave{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:.7}100%{opacity:0;transform:translate(-50%,-50%) scale(5.5)}}
+@keyframes nx-orbit-drift{to{transform:rotate(360deg)}}
+@media(max-width:850px){.nx-cyber-orbit-field{inset:-5% -6% 10%;opacity:.4}[data-entered=true] .nx-cyber-reveal{animation-name:nx-sculpture-arrive-mobile;animation-duration:1.8s}.nx-cyber-arrival span{width:70px}}
+@keyframes nx-sculpture-arrive-mobile{from{opacity:.2;transform:translateY(36px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.nx-refined-hero .nexra-intro-label,.nx-refined-hero .nx-title-line,.nx-refined-hero .nexra-hero-description,.nx-refined-hero .nexra-hero-actions,.nx-refined-hero .nexra-hero-note,[data-entered=true] .nx-cyber-reveal,[data-entered=true] .nx-cyber-sculpture-image,[data-entered=true] figcaption{animation:none!important;opacity:1;transform:none;filter:none;clip-path:none}.nx-cyber-arrival,.nx-cyber-orbit-field{display:none}}
