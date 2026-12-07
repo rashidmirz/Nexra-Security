@@ -1,6 +1,7 @@
 import seo from "../content/seo.json";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from '@vercel/analytics/next';
 import "./tokens.css";
 import "./globals.css";
 import "../public/site/assets/motion.css";
@@ -21,5 +22,5 @@ export const metadata: Metadata = {
  openGraph: {type:"website",url:origin+"/",siteName:"Nexra Security",locale:"en_US",title:seo.pages.index.title,description:seo.pages.index.description,images:[{url:"/site/assets/nexra-logo.png",alt:"Nexra Security"}]},
  twitter: {card:"summary",title:seo.pages.index.title,description:seo.pages.index.description,images:["/site/assets/nexra-logo.png"]}
 };
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="en" className={display.variable+" "+body.variable}><body>{children}</body></html>}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en" className={display.variable+" "+body.variable}><body>{children}<Analytics /></body></html>}
 
