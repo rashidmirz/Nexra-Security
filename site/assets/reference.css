@@ -164,3 +164,22 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 .nx-cyber-process{display:flex;align-items:center;gap:12px;letter-spacing:0;font:12px/1.5 Arial,sans-serif;color:#3f3f3f}.nx-cyber-process>span{white-space:nowrap}.nx-cyber-process b{color:#b90000;font-size:9px;margin-right:4px}.nx-cyber-process i{font-style:normal;color:#bcbcbc}
 @media(max-width:1100px){.nx-cyber-sculpture figcaption{flex-wrap:wrap;gap:13px}.nx-cyber-process{gap:10px}}
 @media(max-width:480px){.nx-cyber-process{font-size:11px;gap:8px}.nx-cyber-sculpture figcaption{padding-block:14px;gap:12px}}
+
+/* Artwork motion: compositor transforms, local SVG signals, and user controls. */
+.nx-cyber-motion-stage{position:relative;width:112%;margin-left:-5%;transform:perspective(1100px) rotateX(var(--cyber-rx,0deg)) rotateY(var(--cyber-ry,0deg));transition:transform .7s cubic-bezier(.2,.65,.3,1)}
+.nx-cyber-float{position:relative;animation:nx-cyber-hover 8s ease-in-out infinite;animation-play-state:paused}
+.nx-cyber-motion-stage .nx-cyber-sculpture-image{width:100%;margin:0}
+.nx-cyber-signals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;opacity:.7;mask-image:linear-gradient(to bottom,#000 92%,transparent)}
+.nx-signal-streams path{stroke:#ff2828;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 97;stroke-dashoffset:100;animation:nx-cyber-transmit 5s linear infinite;animation-play-state:paused;opacity:0}
+.nx-signal-streams path:nth-child(2){animation-delay:-1.7s}.nx-signal-streams path:nth-child(3){animation-delay:-3.4s}
+.nx-signal-ring{stroke:#ec0000;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:nx-cyber-pulse 5s ease-out infinite;animation-play-state:paused;opacity:0}.nx-signal-ring-second{animation-delay:-2.5s}
+[data-motion-active=true] .nx-cyber-float,[data-motion-active=true] .nx-signal-streams path,[data-motion-active=true] .nx-signal-ring{animation-play-state:running}
+.nx-cyber-motion-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:30px;margin-top:5px;font:9px/1.4 Arial,sans-serif;letter-spacing:1.3px;color:#696969}
+.nx-cyber-motion-toolbar button{display:inline-flex;align-items:center;gap:7px;min-height:36px;border:1px solid #d5d5d5;border-radius:20px;padding:7px 12px;background:#ffffffa8;color:#444;font:11px Arial,sans-serif;cursor:pointer}.nx-cyber-motion-toolbar button[hidden]{display:none}.nx-cyber-motion-toolbar button:hover{border-color:#a50000;color:#a50000}.nx-cyber-motion-toolbar button:focus-visible{outline:2px solid #ec0000;outline-offset:3px}.nx-cyber-motion-toolbar button svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.6;fill:none}
+.nx-cyber-sculpture figcaption{margin-top:6px}
+@keyframes nx-cyber-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes nx-cyber-transmit{0%{stroke-dashoffset:100;opacity:0}12%,80%{opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes nx-cyber-pulse{0%,12%{transform:scale(.55);opacity:0}20%{opacity:.6}65%,100%{transform:scale(2);opacity:0}}
+@media(max-width:850px){.nx-cyber-motion-stage{width:100%;margin:0}.nx-cyber-float{animation-name:nx-cyber-hover-mobile}.nx-cyber-signals{opacity:.45}}
+@keyframes nx-cyber-hover-mobile{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.nx-cyber-motion-stage{transform:none;transition:none}.nx-cyber-float,.nx-signal-streams path,.nx-signal-ring{animation:none!important}.nx-cyber-signals{display:none}.nx-cyber-motion-toolbar button{display:none}}

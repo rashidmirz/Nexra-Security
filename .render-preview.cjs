@@ -22,8 +22,10 @@ for (const asset of ['nexra-mark.svg', 'nexra-logo.svg', 'infrastructure-hero.we
 fs.cpSync('public/site/assets/tool-logos','site/assets/tool-logos',{recursive:true});
 fs.cpSync('public/site/assets/fonts','site/assets/fonts',{recursive:true});
 const {mountHeroMedia}=require('./components/heroMedia.ts');
+const {mountCyberMotion}=require('./components/cyberMotion.ts');
 const {mountProductExplorer}=require('./components/productSelection.ts');
 fs.writeFileSync('public/site/assets/experience.js', 'document.querySelectorAll("[data-hero-media]").forEach('+mountHeroMedia.toString()+');document.querySelectorAll("[data-product-explorer]").forEach('+mountProductExplorer.toString()+');');
+fs.appendFileSync('public/site/assets/experience.js', 'document.querySelectorAll("[data-cyber-motion]").forEach('+mountCyberMotion.toString()+');');
 fs.copyFileSync('public/site/assets/experience.js','site/assets/experience.js');
 const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexra Security | Exposure management</title><link rel="icon" href="assets/nexra-mark.svg"><style>'+fonts+reset+css+productCss+'</style><link rel="stylesheet" href="assets/reference.css"></head><body>'+markup.replaceAll(', /site/assets/', ', assets/').replaceAll('"/site/','"').replaceAll('href="/"','href="index.html"')+(markup.includes('id="incident-film"')?filmScript:'')+'<script defer src="assets/experience.js"></script><script defer src="assets/motion.js"></script><script defer src="assets/navigation.js"></script></body></html>';
 fs.writeFileSync('site/index.html',html);
