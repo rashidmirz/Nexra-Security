@@ -65,12 +65,11 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
     return () => controller.abort();
 });document.querySelectorAll("[data-cyber-motion]").forEach(function mountCyberMotion(root) {
     const stage = root.querySelector('[data-cyber-stage]');
-    const button = root.querySelector('[data-cyber-pause]');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = matchMedia('(hover: hover) and (pointer: fine)');
     const controller = new AbortController();
     const options = { signal: controller.signal };
-    let paused = false, visible = false, frame = 0;
+    let visible = false, frame = 0;
     const reset = () => {
         cancelAnimationFrame(frame);
         frame = 0;
@@ -78,16 +77,11 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
         stage.style.setProperty('--cyber-ry', '0deg');
     };
     const sync = () => {
-        const active = visible && !document.hidden && !reduced.matches && !paused;
+        const active = visible && !document.hidden && !reduced.matches;
         root.dataset.motionActive = String(active);
-        button.hidden = reduced.matches;
-        button.setAttribute('aria-pressed', String(paused));
-        button.setAttribute('aria-label', paused ? 'Resume artwork animation' : 'Pause artwork animation');
-        button.querySelector('[data-motion-label]').textContent = paused ? 'Play motion' : 'Pause motion';
         if (!active)
             reset();
     };
-    button.addEventListener('click', () => { paused = !paused; sync(); }, options);
     root.addEventListener('pointermove', (event) => {
         if (root.dataset.motionActive !== 'true' || !pointer.matches || frame)
             return;
@@ -95,8 +89,8 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
         const x = Math.max(-.5, Math.min(.5, (event.clientX - rect.left) / rect.width - .5));
         const y = Math.max(-.5, Math.min(.5, (event.clientY - rect.top) / rect.height - .5));
         frame = requestAnimationFrame(() => {
-            stage.style.setProperty('--cyber-rx', `${-y * 4}deg`);
-            stage.style.setProperty('--cyber-ry', `${x * 5}deg`);
+            stage.style.setProperty('--cyber-rx', `${-y * 6}deg`);
+            stage.style.setProperty('--cyber-ry', `${x * 7}deg`);
             frame = 0;
         });
     }, options);

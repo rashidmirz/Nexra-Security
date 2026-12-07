@@ -9,11 +9,11 @@ function PlatformIllustration() {
   return <figure className="nx-cyber-sculpture" ref={root} data-cyber-motion>
     <div className="nx-cyber-motion-stage" data-cyber-stage><div className="nx-cyber-float">
     <img className="nx-cyber-sculpture-image" src="/site/assets/nexra-cyber-hero-custom.webp" srcSet="/site/assets/nexra-cyber-hero-custom-mobile.webp 768w, /site/assets/nexra-cyber-hero-custom.webp 1448w" sizes="(max-width: 850px) 100vw, 55vw" width="1448" height="1086" loading="eager" alt="Nexra dragon shield connecting servers and digital infrastructure through a red security network." />
+    <div className="nx-cyber-reflection" aria-hidden="true"><span /></div>
     <svg className="nx-cyber-signals" viewBox="0 0 1448 1086" aria-hidden="true" focusable="false">
-      <g className="nx-signal-streams"><path pathLength="100" d="M178 757 338 835 477 880"/><path pathLength="100" d="M1139 615 1256 698 1100 784"/><path pathLength="100" d="M1061 897 897 940 759 864"/></g>
+      <g className="nx-signal-streams"><path pathLength="100" d="M310 582 469 641 593 693"/><path pathLength="100" d="M1116 575 1008 616 913 667"/><path pathLength="100" d="M178 757 338 835 477 880"/><path pathLength="100" d="M1139 615 1256 698 1100 784"/><path pathLength="100" d="M1061 897 897 940 759 864"/></g>
       <circle className="nx-signal-ring" cx="322" cy="617" r="13"/><circle className="nx-signal-ring nx-signal-ring-second" cx="1171" cy="592" r="13"/>
     </svg></div></div>
-    <div className="nx-cyber-motion-toolbar"><span>YOUR SECURITY. CONNECTED.</span><button type="button" data-cyber-pause hidden aria-label="Pause artwork animation" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span data-motion-label>Pause motion</span></button></div>
     <figcaption><span className="nx-cyber-process"><span><b>01</b> Discover</span><i aria-hidden="true">/</i><span><b>02</b> Prioritize</span><i aria-hidden="true">/</i><span><b>03</b> Verify</span></span><a href={page('platform')}>Explore the Nexra platform <span aria-hidden="true">&#8599;</span></a></figcaption>
   </figure>;
 }
