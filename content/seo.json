@@ -9,14 +9,7 @@
     "logo": "https://www.nexrasecurity.com/site/assets/nexra-logo.png",
     "email": "nexrasecurity@gmail.com",
     "telephone": "+916355955827",
-    "description": "India-based cybersecurity company serving enterprise security teams and managed service providers worldwide with exposure management and security workflows.",
-    "founder": {
-      "@type": "Person",
-      "@id": "https://www.nexrasecurity.com/site/about/#founder",
-      "name": "Rashid Mirza",
-      "jobTitle": "Founder",
-      "url": "https://www.nexrasecurity.com/site/about/#founder"
-    }
+    "description": "India-based cybersecurity company serving enterprise security teams and managed service providers worldwide with exposure management and security workflows."
   },
   "pages": {
     "index": {
@@ -88,8 +81,8 @@
       "description": "Explore Nexra APIs, webhooks and extensibility for connecting security evidence and workflows with the systems your team already uses."
     },
     "about": {
-      "title": "About Nexra Security & Founder Rashid Mirza",
-      "description": "Meet Nexra Security Pvt Ltd, founded by Rashid Mirza. An India-based cybersecurity company serving enterprise and MSSP teams worldwide."
+      "title": "About Nexra Security Pvt Ltd | Cybersecurity Company",
+      "description": "Nexra Security Pvt Ltd is an India-based cybersecurity company serving teams worldwide with connected exposure management and security workflows."
     },
     "demo": {
       "title": "Book a Cybersecurity Platform Demo | Nexra Security",
