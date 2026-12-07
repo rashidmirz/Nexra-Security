@@ -17,6 +17,10 @@
   ],
   "rewrites": [
     {
+      "source": "/site/:page/",
+      "destination": "/site/:page.html"
+    },
+    {
       "source": "/google1c924c4e3e7e3088.html",
       "destination": "/google1c924c4e3e7e3088/"
     }

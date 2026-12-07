@@ -105,4 +105,20 @@ for(const [slug,definition] of Object.entries(catalogPages)) {
  fs.writeFileSync('site/'+slug+'.html',document);fs.writeFileSync('public/site/'+slug+'.html',hostedLinks(document));
 }
 
+// Publish an informative automation guide in both the offline preview and hosted page.
+const automationGuide = fs.readFileSync('content/automation-seo.html', 'utf8');
+for (const file of ['site/automation.html', 'public/site/automation.html']) {
+  let document = fs.readFileSync(file, 'utf8');
+  const marker = '<section class="off-section off-related">';
+  if (!document.includes(marker)) throw new Error('Automation guide insertion point not found: ' + file);
+  // Remove a previously generated guide before inserting the current version.
+  const previousGuide = document.indexOf('<section class="off-section off-light" id="cybersecurity-automation-guide">');
+  const relatedSection = document.indexOf(marker);
+  if (previousGuide !== -1 && previousGuide < relatedSection) {
+    document = document.slice(0, previousGuide) + document.slice(relatedSection);
+  }
+  document = document.replace(marker, automationGuide + marker);
+  fs.writeFileSync(file, document);
+}
+
 require('./scripts/generate-seo.cjs');

@@ -29,5 +29,5 @@ for (const folder of ['site','public/site']) {
 // Only canonical pages belong in the sitemap; redirects and preview files do not.
 fs.writeFileSync('public/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(seo.pages).map(slug=>'  <url><loc>'+urlFor(slug)+'</loc></url>').join('\n')+'\n</urlset>\n');
 // Public marketing content is crawlable by search engines and AI search crawlers.
-fs.writeFileSync('public/robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+seo.origin+'/sitemap.xml\n');
+fs.writeFileSync('public/robots.txt','User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: '+seo.origin+'/sitemap.xml\n');
 console.log('SEO generated for '+Object.keys(seo.pages).length+' canonical pages.');
