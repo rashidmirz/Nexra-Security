@@ -43,3 +43,9 @@ Confirm contact details, product claims and legal copy before publishing. Any co
 Use repository root `./`. The committed configuration installs all build dependencies with `npm ci --include=dev`, runs `npm run build`, and lets Vercel detect the Next.js output automatically. Node.js is pinned to 22.x. No environment variables are required for the website build.
 
 On Vercel, leave the Output Directory override disabled, including for static exports. The local static export remains available in `out/`.
+
+## SEO release verification
+
+After building, run `npm run seo:verify` to check all 22 exported marketing pages for unique titles, canonical URLs, robots metadata, social sharing tags, structured data and sitemap entries. The test also checks that Vercel rewrites canonical `/site/<slug>/` URLs to the generated `.html` files. Do not remove that rewrite when deploying static exports.
+
+The canonical domain is configured in `content/seo.json` (currently `https://www.nexrasecurity.com`). Verify that it is the actual production domain and that the canonical page URLs return HTTP 200, rather than redirects or 404s. Submit `/sitemap.xml` in Google Search Console and monitor indexing and Core Web Vitals after deployment. SEO metadata alone does not guarantee search rankings.
