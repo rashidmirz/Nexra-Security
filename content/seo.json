@@ -1,0 +1,104 @@
+{
+  "origin": "https://www.nexrasecurity.com",
+  "organization": {
+    "@type": "Organization",
+    "@id": "https://www.nexrasecurity.com/#organization",
+    "name": "Nexra Security",
+    "legalName": "Nexra Security Pvt Ltd",
+    "url": "https://www.nexrasecurity.com/",
+    "logo": "https://www.nexrasecurity.com/site/assets/nexra-logo.png",
+    "email": "nexrasecurity@gmail.com",
+    "telephone": "+916355955827",
+    "description": "India-based cybersecurity company serving enterprise security teams and managed service providers worldwide with exposure management and security workflows."
+  },
+  "pages": {
+    "index": {
+      "title": "Cybersecurity & Exposure Management | Nexra Security",
+      "description": "Nexra Security Pvt Ltd helps enterprise and MSSP teams discover assets, prioritize vulnerabilities, automate remediation and verify fixes in one platform."
+    },
+    "platform": {
+      "title": "CTEM & Exposure Management Platform | Nexra Security",
+      "description": "Connect assets, security findings, risk decisions and remediation evidence with the Nexra continuous threat exposure management platform."
+    },
+    "assets": {
+      "title": "Cyber Asset Inventory & CAASM | Nexra Security",
+      "description": "Bring domains, IPs, applications and cloud assets into a connected inventory. Add asset context to exposure management and remediation decisions."
+    },
+    "scanning": {
+      "title": "Vulnerability Scanning & Finding Ingestion | Nexra Security",
+      "description": "Bring scanner results and imported findings together. Explore Nexra scanner adapters, supported formats and evidence normalization workflows."
+    },
+    "risk": {
+      "title": "Risk-Based Vulnerability Prioritization | Nexra Security",
+      "description": "Prioritize security findings using severity, known exploitation and business context. Give teams a clear queue of exposures to investigate and resolve."
+    },
+    "ai": {
+      "title": "AI Security Worker for Exposure Management | Nexra Security",
+      "description": "Explore evidence-grounded AI assistance for security teams, with source traceability, human approvals and accountable remediation workflows."
+    },
+    "automation": {
+      "title": "Security Workflow & Remediation Automation | Nexra Security",
+      "description": "Connect findings to owners, approvals, tickets and retesting. Explore Nexra automation for accountable security remediation workflows."
+    },
+    "integrations": {
+      "title": "Cybersecurity Tools & Integrations | Nexra Security",
+      "description": "Explore 38 coded Nexra integration types across ticketing, cloud, code and security tools. Review supported capabilities for each connector."
+    },
+    "validation": {
+      "title": "Security Validation & Retest Evidence | Nexra Security",
+      "description": "Track retests and attach evidence to remediation records. Review authorized validation workflows and keep a clear history of security decisions."
+    },
+    "enterprise": {
+      "title": "Security Platform for Enterprises & MSSPs | Nexra Security",
+      "description": "Manage enterprise and MSSP security workflows with tenant boundaries, client reporting, shared exposure records and accountable ownership."
+    },
+    "readiness": {
+      "title": "Compliance Readiness & Security Evidence | Nexra Security",
+      "description": "Connect security evidence with PCI DSS, ISO 27001, SOC 2, HIPAA and NIST control mappings. Support compliance review and assessor readiness."
+    },
+    "industries": {
+      "title": "Cybersecurity Workflows by Industry | Nexra Security",
+      "description": "Explore how Nexra supports exposure management, remediation ownership and security evidence workflows for teams across industries."
+    },
+    "benefits": {
+      "title": "Connected Exposure Management Benefits | Nexra Security",
+      "description": "See how connected assets, findings and retest evidence help security teams prioritize work, coordinate remediation and prepare for review."
+    },
+    "compare": {
+      "title": "Evaluate Security Platform Options | Nexra Security",
+      "description": "Compare security workflow approaches by ownership, evidence, integrations and deployment needs. Find the right exposure management fit for your team."
+    },
+    "ptaas": {
+      "title": "PTaaS & Security Assessment Management | Nexra Security",
+      "description": "Organize penetration testing engagements, authorized scope, findings and retest evidence. Explore Nexra assessment management workflows."
+    },
+    "soc": {
+      "title": "SOC Workflows & AI Security Posture | Nexra Security",
+      "description": "Explore Nexra security operations and AI posture capabilities, with connected findings, evidence and review workflows for security teams."
+    },
+    "developers": {
+      "title": "Security APIs & Platform Extensibility | Nexra Security",
+      "description": "Explore Nexra APIs, webhooks and extensibility for connecting security evidence and workflows with the systems your team already uses."
+    },
+    "about": {
+      "title": "About Nexra Security Pvt Ltd | Cybersecurity Company",
+      "description": "Nexra Security Pvt Ltd is an India-based cybersecurity company serving teams worldwide with connected exposure management and security workflows."
+    },
+    "demo": {
+      "title": "Book a Cybersecurity Platform Demo | Nexra Security",
+      "description": "Book a Nexra Security demo to explore exposure management, security integrations and remediation workflows for your enterprise or MSSP team."
+    },
+    "partners": {
+      "title": "Cybersecurity Partnerships | Nexra Security",
+      "description": "Discuss a partnership with Nexra Security. Explore how connected exposure management and security workflows can support your customers."
+    },
+    "pricing": {
+      "title": "Contact Sales for Platform Pricing | Nexra Security",
+      "description": "Contact Nexra Security sales to discuss your environment, security workflows and commercial requirements. Request a tailored platform conversation."
+    },
+    "legal": {
+      "title": "Legal & Website Information | Nexra Security",
+      "description": "Read legal and website information for Nexra Security Pvt Ltd and find contact details for questions about the website and platform."
+    }
+  }
+}

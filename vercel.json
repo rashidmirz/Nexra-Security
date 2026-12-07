@@ -7,12 +7,12 @@
     {
       "source": "/site/index.html",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/site/:page.html",
       "destination": "/site/:page/",
-      "permanent": false
+      "permanent": true
     }
   ]
 }

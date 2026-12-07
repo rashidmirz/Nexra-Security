@@ -1,3 +1,4 @@
+import seo from "../content/seo.json";
 import { ToolLogo } from "../components/ToolLogo";
 import { HomeHero } from "../components/HomeHero";
 import { SiteHeader } from "../components/SiteHeader";
@@ -12,7 +13,7 @@ function Brand(){return <a className="brand" href="/" aria-label="Nexra Security
 
 const footerGroups=[["Platform",["Platform","platform"],["AI Worker","ai"],["Automation","automation"],["Integrations","integrations"]],["Solutions",["Validation","validation"],["Enterprise","enterprise"],["Readiness","readiness"],["Industries","industries"],["Benefits","benefits"]],["Company",["About","about"],["Compare","compare"],["Contact sales","pricing"],["Partners","partners"],["Legal","legal"]]] as const;
 export default function Home(){return <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"Nexra Security Pvt Ltd",email,telephone:"+91 63559 55827"})}}/>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[seo.organization,{"@type":"WebSite","@id":seo.origin+"/#website",url:seo.origin+"/",name:"Nexra Security",publisher:{"@id":seo.organization["@id"]}}]})}}/>
 <a className="skip" href="#main">Skip to content</a>
 <SiteHeader/>
 <main id="main"><HomeHero/><ProductExplorer/><StaticLifecycle/><CatalogLanding/>

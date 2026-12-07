@@ -104,3 +104,5 @@ for(const [slug,definition] of Object.entries(catalogPages)) {
  const document='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+definition.name+' | Nexra Security</title><meta name="description" content="'+definition.intro+'"><link rel="icon" href="assets/nexra-mark.svg">'+styles+'</head><body class="off-page"><a class="off-skip" href="#main">Skip to content</a>'+localLinks(render(SiteHeader,{current:slug}))+localLinks(render(CatalogPage,{slug}))+'<script defer src="assets/navigation.js"></script></body></html>';
  fs.writeFileSync('site/'+slug+'.html',document);fs.writeFileSync('public/site/'+slug+'.html',hostedLinks(document));
 }
+
+require('./scripts/generate-seo.cjs');
