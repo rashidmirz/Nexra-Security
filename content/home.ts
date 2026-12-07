@@ -15,6 +15,8 @@ export const steps=[
  ["Prove","Check the change","Attach a retest result so the next reviewer can see exactly why the issue was closed."]
 ] as const;
 export const faq=[
+ ["What is Nexra Security?","Nexra Security Pvt Ltd is an India-based cybersecurity company serving enterprise security teams and managed security service providers worldwide. Its platform connects asset discovery, vulnerability prioritization, remediation and validation evidence."],
+ ["What does the Nexra CTEM platform do?","Continuous threat exposure management (CTEM) helps teams identify, prioritize and address security exposures over time. Nexra connects asset inventory and scanner findings with business risk, accountable owners and retest evidence in one workflow."],
  ["Who approves the AI worker’s proposed actions?","Your team does. AI answers are grounded in trusted sources and reviewed by humans."],
  ["Which integrations can I use today?","Nexra includes 38 coded integration types. Each supports a different combination of synchronization, normalization, ticketing, webhooks and outbound actions."],
  ["Can Nexra certify our compliance?","Nexra maps controls for PCI DSS, ISO 27001, SOC 2, HIPAA and NIST and supports evidence review. Certification decisions remain with the assessor."],
