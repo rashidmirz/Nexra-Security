@@ -111,8 +111,12 @@ for (const file of ['site/automation.html', 'public/site/automation.html']) {
   let document = fs.readFileSync(file, 'utf8');
   const marker = '<section class="off-section off-related">';
   if (!document.includes(marker)) throw new Error('Automation guide insertion point not found: ' + file);
-  // The replacement is idempotent when prebuild runs multiple times.
-  document = document.replace(/<section class="off-section off-light" id="cybersecurity-automation-guide">[\\s\\S]*?<\\/section>(?=<section class="off-section off-related">)/, '');
+  // Remove a previously generated guide before inserting the current version.
+  const previousGuide = document.indexOf('<section class="off-section off-light" id="cybersecurity-automation-guide">');
+  const relatedSection = document.indexOf(marker);
+  if (previousGuide !== -1 && previousGuide < relatedSection) {
+    document = document.slice(0, previousGuide) + document.slice(relatedSection);
+  }
   document = document.replace(marker, automationGuide + marker);
   fs.writeFileSync(file, document);
 }
