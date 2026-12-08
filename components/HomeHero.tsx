@@ -7,6 +7,7 @@ function DragonArtwork() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => root.current ? mountCyberMotion(root.current) : undefined, []);
   return <figure className="nx-dragon-art" ref={root} data-cyber-motion>
+    <img className="nx-dragon-flight-source" src="/site/assets/nexra-dragon-flight.webp" alt="" width="1280" height="1280" hidden aria-hidden="true"/>
     <div className="nx-dragon-stage" data-cyber-stage><div className="nx-dragon-depth"><div className="nx-dragon-canvas"><img className="nx-dragon-plate" src="/site/assets/nexra-dragon-editorial.webp" width="1672" height="941" loading="eager" alt="A sculptural red dragon formed from one continuous folded ribbon, rising above a landscape of connected ivory paths."/>
       <svg className="nx-dragon-energy" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
         <path pathLength="100" d="M-40 940C230 800 510 794 800 740S1290 655 1477 584"/>

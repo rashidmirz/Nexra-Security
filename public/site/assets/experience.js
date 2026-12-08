@@ -71,6 +71,94 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
     const pointer = matchMedia('(hover: hover) and (pointer: fine)');
     const controller = new AbortController();
     const options = { signal: controller.signal };
+    // Viewport flight uses a separate transparent sprite, outside clipped hero layers.
+    let flightStarted = false;
+    let flightAnimation;
+    let flyer;
+    let flightLayer;
+    let landingTimer = 0;
+    const finishFlight = () => {
+        clearTimeout(landingTimer);
+        flightAnimation?.cancel();
+        flightAnimation = undefined;
+        flyer?.remove();
+        flyer = undefined;
+        flightLayer?.remove();
+        flightLayer = undefined;
+        if (dragon)
+            root.dataset.flight = "done";
+    };
+    const startFlight = async () => {
+        if (!dragon || flightStarted)
+            return;
+        flightStarted = true;
+        if (reduced.matches || window.scrollY > 100 || document.hidden)
+            return;
+        const source = root.querySelector('.nx-dragon-flight-source');
+        if (!source)
+            return;
+        const sprite = new Image();
+        sprite.src = source.currentSrc || source.src;
+        try {
+            await Promise.race([sprite.decode(), new Promise((_, reject) => setTimeout(() => reject(new Error("Flight image timeout")), 1800))]);
+        }
+        catch {
+            return;
+        }
+        if (controller.signal.aborted || reduced.matches || window.scrollY > 100 || document.hidden)
+            return;
+        const w = document.documentElement.clientWidth, h = window.innerHeight;
+        const box = root.getBoundingClientRect();
+        const size = Math.min(285, Math.max(155, w * .21));
+        const targetX = w <= 750 ? w * .58 : w * .73;
+        const targetY = box.top + Math.min(box.height * .43, h * .46);
+        const targetScale = Math.min(2.55, Math.max(1.1, box.height * .75 / size));
+        const points = [
+            [w + size * .4, h * .28, -.2, .7],
+            [w * .77, h * .16, -12, .85],
+            [w * .37, h * .15, -8, .78],
+            [w * .16, h * .35, -24, .84],
+            [w * .22, h * .72, -8, .9],
+            [w * .58, h * .81, 12, .95],
+            [w * .85, h * .58, 18, 1],
+            [w * .84, h * .25, 8, 1.08],
+            [targetX, targetY, 0, targetScale]
+        ];
+        const frames = [];
+        for (let segment = 0; segment < points.length - 1; segment++) {
+            for (let step = 0; step < 10; step++) {
+                const t = step / 10;
+                const a = points[Math.max(0, segment - 1)], b = points[segment];
+                const c = points[segment + 1], d = points[Math.min(points.length - 1, segment + 2)];
+                const sample = (axis) => .5 * ((2 * b[axis]) + (-a[axis] + c[axis]) * t + (2 * a[axis] - 5 * b[axis] + 4 * c[axis] - d[axis]) * t * t + (-a[axis] + 3 * b[axis] - 3 * c[axis] + d[axis]) * t * t * t);
+                const offset = (segment + t) / (points.length - 1);
+                frames.push({
+                    offset,
+                    transform: "translate3d(" + sample(0) + "px," + sample(1) + "px,0) translate(-50%,-50%) rotate(" + sample(2) + "deg) scale(" + sample(3) + ")",
+                    opacity: offset < .06 ? offset / .06 : offset > .91 ? (1 - offset) / .09 : 1
+                });
+            }
+        }
+        frames.push({ offset: 1, transform: "translate3d(" + targetX + "px," + targetY + "px,0) translate(-50%,-50%) scale(" + targetScale + ")", opacity: 0 });
+        flyer = sprite;
+        sprite.className = "nx-dragon-flyer";
+        sprite.alt = "";
+        sprite.setAttribute("aria-hidden", "true");
+        sprite.style.width = size + "px";
+        flightLayer = document.createElement("div");
+        flightLayer.className = "nx-dragon-flight-layer";
+        flightLayer.setAttribute("aria-hidden", "true");
+        flightLayer.appendChild(sprite);
+        document.body.appendChild(flightLayer);
+        root.dataset.flight = "running";
+        flightAnimation = sprite.animate(frames, { duration: 5200, easing: "linear", fill: "forwards" });
+        landingTimer = window.setTimeout(() => { root.dataset.flight = "landing"; }, 4500);
+        flightAnimation.onfinish = finishFlight;
+    };
+    window.addEventListener("scroll", finishFlight, { ...options, passive: true });
+    window.addEventListener("resize", finishFlight, options);
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape")
+        finishFlight(); }, options);
     let visible = false, frame = 0;
     const reset = () => {
         cancelAnimationFrame(frame);
@@ -85,8 +173,12 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
         root.dataset.motionActive = String(active);
         if (active && !root.dataset.entered)
             root.dataset.entered = "true";
-        if (!active)
+        if (active)
+            startFlight();
+        if (!active) {
             reset();
+            finishFlight();
+        }
     };
     surface.addEventListener('pointermove', (event) => {
         if (root.dataset.motionActive !== 'true' || !pointer.matches || frame)
@@ -109,5 +201,5 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .12 });
     observer.observe(root);
     sync();
-    return () => { observer.disconnect(); controller.abort(); reset(); delete root.dataset.motionActive; };
+    return () => { observer.disconnect(); controller.abort(); finishFlight(); reset(); delete root.dataset.motionActive; };
 });

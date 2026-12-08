@@ -300,3 +300,15 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 @media(max-width:750px){.nx-dragon-depth{transform:none;transition:none}.nx-dragon-canvas{width:150%;left:-50%;animation-name:nx-dragon-orbit-mobile}.nx-dragon-plate{width:100%;left:0;object-position:center}.nx-dragon-energy{opacity:.6}}
 @keyframes nx-dragon-orbit-mobile{0%,100%{transform:scale(1.015) translateY(0)}50%{transform:scale(1.055) translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.nx-dragon-depth,.nx-dragon-canvas{animation:none!important;transform:none!important;transition:none}.nx-dragon-energy{display:none}}
+
+/* The opening dragon circles the viewport, then crossfades into its permanent hero position. */
+.nx-dragon-flyer{position:fixed;left:0;top:0;z-index:100;display:block;height:auto;max-width:none;pointer-events:none!important;user-select:none;will-change:transform,opacity;filter:drop-shadow(0 16px 16px #41000020);transform-origin:center}
+.nx-dragon-flight-source{display:none!important}
+.nx-dragon-depth{transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity .65s ease}
+.nx-dragon-art[data-flight=running] .nx-dragon-depth{opacity:.06}
+.nx-dragon-art[data-flight=landing] .nx-dragon-depth,.nx-dragon-art[data-flight=done] .nx-dragon-depth{opacity:1}
+.nx-dragon-art[data-flight=running] .nx-dragon-canvas{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.nx-dragon-flyer{display:none!important}.nx-dragon-depth{opacity:1!important}}
+
+
+.nx-dragon-flight-layer{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none!important;contain:strict}.nx-dragon-flight-layer .nx-dragon-flyer{position:absolute}
