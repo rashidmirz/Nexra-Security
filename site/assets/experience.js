@@ -65,6 +65,8 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
     return () => controller.abort();
 });document.querySelectorAll("[data-cyber-motion]").forEach(function mountCyberMotion(root) {
     const stage = root.querySelector('[data-cyber-stage]');
+    const surface = root.closest('.nx-dragon-hero') || root;
+    const dragon = root.classList.contains('nx-dragon-art');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = matchMedia('(hover: hover) and (pointer: fine)');
     const controller = new AbortController();
@@ -75,6 +77,8 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
         frame = 0;
         stage.style.setProperty('--cyber-rx', '0deg');
         stage.style.setProperty('--cyber-ry', '0deg');
+        stage.style.setProperty('--cyber-tx', '0px');
+        stage.style.setProperty('--cyber-ty', '0px');
     };
     const sync = () => {
         const active = visible && !document.hidden && !reduced.matches;
@@ -84,19 +88,21 @@ document.querySelectorAll("[data-hero-media]").forEach(function mountHeroMedia(r
         if (!active)
             reset();
     };
-    root.addEventListener('pointermove', (event) => {
+    surface.addEventListener('pointermove', (event) => {
         if (root.dataset.motionActive !== 'true' || !pointer.matches || frame)
             return;
-        const rect = root.getBoundingClientRect();
+        const rect = surface.getBoundingClientRect();
         const x = Math.max(-.5, Math.min(.5, (event.clientX - rect.left) / rect.width - .5));
         const y = Math.max(-.5, Math.min(.5, (event.clientY - rect.top) / rect.height - .5));
         frame = requestAnimationFrame(() => {
-            stage.style.setProperty('--cyber-rx', `${-y * 6}deg`);
-            stage.style.setProperty('--cyber-ry', `${x * 7}deg`);
+            stage.style.setProperty('--cyber-rx', `${-y * (dragon ? 2.6 : 6)}deg`);
+            stage.style.setProperty('--cyber-ry', `${x * (dragon ? 3.2 : 7)}deg`);
+            stage.style.setProperty('--cyber-tx', String(-x * 16) + 'px');
+            stage.style.setProperty('--cyber-ty', String(-y * 12) + 'px');
             frame = 0;
         });
     }, options);
-    root.addEventListener('pointerleave', reset, options);
+    surface.addEventListener('pointerleave', reset, options);
     document.addEventListener('visibilitychange', sync, options);
     reduced.addEventListener('change', sync, options);
     pointer.addEventListener('change', reset, options);
