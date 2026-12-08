@@ -1,0 +1,10 @@
+﻿NEXRA — CONTINUOUS DRAGON / HERO ART DIRECTION
+Created with the built-in image generation tool on 9 December 2026.
+This is generated paper-sculpture-style artwork, not a photograph of a commissioned physical object.
+Production asset: public/site/assets/nexra-dragon-editorial.webp
+Original: design/nexra-dragon-editorial.png
+Motion: local CSS entrance, slow camera movement, continuous workflow rules. Reduced-motion preferences are respected.
+
+Final generation prompt:
+Create a premium commissioned brand artwork for NEXRA, a serious enterprise cybersecurity company whose symbol is a dragon. WIDE 16:9 website hero background, no text at all. Art direction: an actual handcrafted architectural paper sculpture photographed in a studio, not a glossy AI render. A single elegant vivid vermilion red (#EC0000) continuous folded ribbon becomes a recognizable dragon in profile with a sharply designed angular head, small swept-back horns, long neck and a sweeping protective coil. Sculptural dragon occupies center-right 60% of composition. Its ribbon tail sweeps diagonally across a terrain of finely layered matte ivory paper and restrained graphite architectural lines, turning scattered parallel strips into one disciplined flowing path. Physical paper fibers, crisp folded edges, subtle imperfections, beautiful soft natural shadows, museum-grade Swiss editorial design, luxury architecture book aesthetic. Near-white #F4F4F4 seamless backdrop and floor. Left 38% largely empty near-white negative space for black website headline; bottom corners calm for live text. Camera is low three-quarter perspective, sculptural dragon dominant and striking with a bold silhouette, precise art-directed composition. Limited palette RED, charcoal, ivory only. No shields, no padlocks, no computers, no UI panels, no radar, no circles, no blue, no neon, no spheres, no flying particles, no robots, no people, no logos, no typography, no watermark. This is distinctive physical brand storytelling, tactile and restrained but immediately arresting.
+
