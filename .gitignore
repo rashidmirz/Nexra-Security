@@ -13,3 +13,5 @@ out/
 .codex/
 .agents/
 .aws/
+
+.next-previous-junction/
