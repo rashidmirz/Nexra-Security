@@ -85,13 +85,13 @@ function AutomationArt({phase}: {phase:number}) {
 }
 
 function IntegrationsArt({phase}: {phase:number}) {
-  const tools=[{x:28,y:65,name:"GitHub",tag:"Repository"},{x:28,y:177,name:"GitLab",tag:"CI/CD"},{x:28,y:289,name:"AWS",tag:"Cloud"},{x:496,y:108,name:"Jira",tag:"Tickets"},{x:496,y:264,name:"Slack",tag:"Notifications"}];
+  const tools=[{x:28,y:55,name:"GitHub",tag:"Repository"},{x:28,y:169,name:"GitLab",tag:"CI/CD"},{x:28,y:283,name:"AWS",tag:"Cloud"},{x:472,y:100,name:"Jira",tag:"Tickets"},{x:472,y:252,name:"Slack",tag:"Notifications"}];
   return <>
-    <Trace d="M144 100H203V203H230" active={phase===0}/><Trace d="M144 212H230" active={phase===1}/><Trace d="M144 324H203V203" active={phase===2}/>
-    <Trace d="M414 203H455V143H496" active={phase===3}/><Trace d="M455 203V299H496" active={phase===3}/>
-    {tools.map((tool,i)=><Panel key={tool.name} x={tool.x} y={tool.y} w={116} h={70} title={tool.name} active={phase===0&&i===0}><Label x={16} y={59} small>{tool.tag}</Label></Panel>)}
-    <g transform="translate(322 203)" className="art-connector-core"><path d="m0-106 92 53v106L0 106l-92-53V-53Z" className="art-core"/><image href="/site/assets/nexra-mark.svg" x="-45" y="-71" width="90" height="105"/><text y="62" textAnchor="middle" className="art-label" style={{fontSize:23,fontWeight:700,letterSpacing:2}}>NEXRA</text><text y="81" textAnchor="middle" className="art-small" style={{letterSpacing:3}}>SECURITY</text></g>
-    <Label x={322} y={343} anchor="middle">{["Connect through Nexra","Nexra unifies findings","Nexra governs access","Nexra coordinates action"][phase]}</Label>
+    <Trace d="M169 98H232V203H281" active={phase===0}/><Trace d="M169 212H281" active={phase===1}/><Trace d="M169 326H232V203" active={phase===2}/>
+    <Trace d="M365 203H422V144H472" active={phase===3}/><Trace d="M422 203V296H472" active={phase===3}/>
+    {tools.map((tool,i)=><Panel key={tool.name} x={tool.x} y={tool.y} w={142} h={86} title={tool.name} active={phase===0&&i===0}><Label x={16} y={66} small>{tool.tag}</Label></Panel>)}
+    <g transform="translate(322 203)" className="art-connector-core"><path d="m0-67 58 34v66L0 67l-58-34v-66Z" className="art-core"/><image href="/site/assets/nexra-mark.svg" x="-23" y="-31" width="46" height="54"/></g>
+    <Label x={322} y={301} anchor="middle">{["Choose a source","Map the fields","Review permissions","Validate the handoff"][phase]}</Label>
     <Label x={322} y={394} anchor="middle" small>38 INTEGRATION TYPES / OPERATIONS VARY</Label>
   </>;
 }
@@ -208,7 +208,7 @@ function EvidenceArt({phase}: {phase:number}) {
   return <>
     <g className="art-timeline"><path d="M73 92V337"/>{[92,169,246,323].map((y,i)=><g key={y}><circle cx="73" cy={y} r="12" className={i<=phase?"art-check":"art-pending"}/><Label x={106} y={y+6}>{["Approved change","Release record","Retest result","Reviewer decision"][i]}</Label>{i<=phase&&<path d={`M318 ${y}H365`} className="art-wire"/>}</g>)}</g>
     <Panel x={367} y={53} w={240} h={309} title="Closure package" active={phase===3}>
-      <image href="/site/assets/nexra-mark.svg" x="80" y="55" width="80" height="94"/>
+      <image href="/site/assets/nexra-mark.svg" x="94" y="62" width="52" height="61"/>
       <Label x={120} y={152} anchor="middle">WEB-014</Label>
       <Label x={120} y={179} small anchor="middle">{["Update approved","Release linked","Verification attached","Ready for review"][phase]}</Label>
       {[201,218,235].map((y,i)=><rect key={y} x="25" y={y} width={190-i*25} height="4" className="art-code-line"/>)}
@@ -227,10 +227,9 @@ const artwork = {
 
 export function StoryArtwork({topic,phase=0,hero=false}: {topic:StoryTopic;phase?:number;hero?:boolean}) {
   const Art=artwork[topic];
-  return <svg className={"story-art"+(hero?" story-art-hero":"")} viewBox="0 -44 640 464" aria-hidden="true" data-art-topic={topic}>
+  return <svg className={"story-art"+(hero?" story-art-hero":"")} viewBox="0 0 640 420" aria-hidden="true" data-art-topic={topic}>
     <defs><radialGradient id={`glow-${topic}-${phase}-${hero}`}><stop stopColor="#ec0000" stopOpacity=".12"/><stop offset="1" stopColor="#ec0000" stopOpacity="0"/></radialGradient></defs>
     <ellipse cx="330" cy="225" rx="300" ry="195" fill={`url(#glow-${topic}-${phase}-${hero})`}/>
-    <image href="/site/assets/nexra-logo.svg" x="28" y="-39" width="126" height="40"/>
     <Art phase={phase}/>
   </svg>;
 }

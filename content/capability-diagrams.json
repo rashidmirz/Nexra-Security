@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "title": "Enterprise access",
+    "inputs": [
+      "OIDC / SAML",
+      "SCIM provisioning",
+      "Role-based access"
+    ],
+    "outputs": [
+      "Users & assets",
+      "Credentials & agents",
+      "Audit export"
+    ],
+    "core": "Tenant boundary"
+  },
+  {
+    "id": 2,
+    "title": "Asset intelligence",
+    "inputs": [
+      "Domains & IPs",
+      "Repositories",
+      "Cloud & containers"
+    ],
+    "outputs": [
+      "Ownership & tags",
+      "Relationship graph",
+      "Exposure history"
+    ],
+    "core": "Canonical inventory"
+  },
+  {
+    "id": 3,
+    "title": "Exposure management",
+    "inputs": [
+      "Native scanners",
+      "Imported findings",
+      "External alerts"
+    ],
+    "outputs": [
+      "Risk & ownership",
+      "Remediation history",
+      "Retest evidence"
+    ],
+    "core": "Canonical finding"
+  },
+  {
+    "id": 4,
+    "title": "Scanner execution",
+    "inputs": [
+      "Scope & approval",
+      "Scan profile",
+      "Secret references"
+    ],
+    "outputs": [
+      "Job health",
+      "Collected artifacts",
+      "Normalized results"
+    ],
+    "core": "Sandboxed runtime"
+  },
+  {
+    "id": 5,
+    "title": "Risk prioritization",
+    "inputs": [
+      "CVSS / EPSS",
+      "CISA KEV / SSVC",
+      "Business context"
+    ],
+    "outputs": [
+      "Exploitability",
+      "Asset criticality",
+      "Business impact"
+    ],
+    "core": "Prioritized exposure"
+  },
+  {
+    "id": 6,
+    "title": "AI agent platform",
+    "inputs": [
+      "Finding context",
+      "Available tools",
+      "Policies"
+    ],
+    "outputs": [
+      "Reviewed actions",
+      "Execution records",
+      "Evidence"
+    ],
+    "core": "AI agent"
+  },
+  {
+    "id": 7,
+    "title": "LLM & knowledge",
+    "inputs": [
+      "LLM providers",
+      "Knowledge sources",
+      "Retrieval context"
+    ],
+    "outputs": [
+      "Grounded context",
+      "Provider access",
+      "Knowledge retrieval"
+    ],
+    "core": "LLM & RAG"
+  },
+  {
+    "id": 8,
+    "title": "Automation",
+    "inputs": [
+      "Event or schedule",
+      "Conditions",
+      "Approval nodes"
+    ],
+    "outputs": [
+      "Owner & ticket",
+      "SLA escalation",
+      "Retest request"
+    ],
+    "core": "Durable workflow"
+  },
+  {
+    "id": 9,
+    "title": "Continuous validation",
+    "inputs": [
+      "Authorized targets",
+      "Action budgets",
+      "Completed scans"
+    ],
+    "outputs": [
+      "Validation proof",
+      "Evidence hashes",
+      "Retest outcome"
+    ],
+    "core": "Supported checks"
+  },
+  {
+    "id": 10,
+    "title": "PTaaS engagements",
+    "inputs": [
+      "Authorized scope",
+      "Rules of engagement",
+      "Assigned testers"
+    ],
+    "outputs": [
+      "Manual findings",
+      "Client collaboration",
+      "Approved reports"
+    ],
+    "core": "Engagement"
+  },
+  {
+    "id": 11,
+    "title": "Compliance reporting",
+    "inputs": [
+      "Control mapping",
+      "Evidence requests",
+      "Control exceptions"
+    ],
+    "outputs": [
+      "Executive reports",
+      "Technical reports",
+      "Auditor workspace"
+    ],
+    "core": "Reviewed evidence"
+  },
+  {
+    "id": 12,
+    "title": "Security operations",
+    "inputs": [
+      "Security events",
+      "Detection rules",
+      "AI posture"
+    ],
+    "outputs": [
+      "Case timeline",
+      "Threat stories",
+      "Approved response"
+    ],
+    "core": "Investigation"
+  },
+  {
+    "id": 13,
+    "title": "Integration ecosystem",
+    "inputs": [
+      "Security tools",
+      "Code platforms",
+      "Workflow systems"
+    ],
+    "outputs": [
+      "Inbound sync",
+      "Ticket operations",
+      "Outbound actions"
+    ],
+    "core": "38 integration types"
+  },
+  {
+    "id": 14,
+    "title": "Developer access",
+    "inputs": [
+      "REST API",
+      "Versioned GraphQL",
+      "Custom connectors"
+    ],
+    "outputs": [
+      "Signed webhooks",
+      "Delivery records",
+      "Saved views"
+    ],
+    "core": "Platform access"
+  },
+  {
+    "id": 15,
+    "title": "MSSP operations",
+    "inputs": [
+      "Parent organization",
+      "Delegated analysts",
+      "Client tenants"
+    ],
+    "outputs": [
+      "Portfolio metrics",
+      "Tenant branding",
+      "Usage & quotas"
+    ],
+    "core": "Client portfolio"
+  },
+  {
+    "id": 16,
+    "title": "Platform foundations",
+    "inputs": [
+      "PostgreSQL",
+      "Redis queues",
+      "Object storage"
+    ],
+    "outputs": [
+      "Audit events",
+      "Policy controls",
+      "Delivery retries"
+    ],
+    "core": "Nexra platform"
+  }
+]

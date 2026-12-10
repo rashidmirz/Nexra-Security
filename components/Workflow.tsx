@@ -16,9 +16,9 @@ export function JourneyMap() {
       <path d="M252 49 Q337 53 360 124"/><path d="M358 200 Q326 267 253 273"/>
       <path d="M187 273 Q111 267 82 201"/><path d="M80 125 Q102 55 186 49"/>
     </g>
-    <circle cx="220" cy="158" r="80" fill="none" stroke="#bfbfbf" strokeDasharray="2 5"/>
-    <circle cx="220" cy="158" r="70" fill="#040404"/>
-    <image href="/site/assets/nexra-mark.svg" x="181" y="112" width="78" height="92"/>
+    <circle cx="220" cy="158" r="65" fill="none" stroke="#bfbfbf" strokeDasharray="2 5"/>
+    <circle cx="220" cy="158" r="50" fill="#040404"/>
+    <image href="/site/assets/nexra-mark.svg" x="194" y="128" width="52" height="61"/>
     {nodes.map(({x,y,icon},i)=><g key={journey[i].stage} className={'station station-'+i} transform={`translate(${x} ${y})`}>
       <circle className="station-base" r="24" fill="#040404"/>
       <path d={icon} stroke="#F4F4F4" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>

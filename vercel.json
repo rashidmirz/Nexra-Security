@@ -2,27 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run build",
-  "redirects": [
-    {
-      "source": "/site/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/site/:page.html",
-      "destination": "/site/:page/",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/site/:page/",
-      "destination": "/site/:page.html"
-    },
-    {
-      "source": "/google1c924c4e3e7e3088.html",
-      "destination": "/google1c924c4e3e7e3088/"
-    }
-  ]
+  "buildCommand": "npm run build"
 }

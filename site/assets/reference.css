@@ -109,7 +109,7 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 .static-story-copy dt{color:#666}.static-story-copy dd{margin:0;text-align:right;font-weight:600;color:#040404}
 .static-story-note{font-size:12px;color:#666;margin-top:20px}
 .catalog-index>a{position:relative;padding-right:42px;transition:border-color .2s,background .2s}
-.catalog-index>a:after{content:'?';position:absolute;right:18px;top:22px;color:#ec0000;font-size:20px}
+.catalog-index>a:after{content:'\2197';position:absolute;right:18px;top:22px;color:#ec0000;font-size:20px}
 .catalog-index>a:hover{background:#fff;border-color:#ec0000}
 .catalog-modules article{scroll-margin-top:120px;border-top:3px solid #ec0000}
 @media(max-width:650px){.static-story-grid{grid-template-columns:1fr;gap:24px}.static-story-heading{display:block}.static-story-heading p{margin-top:8px}.static-story-copy{padding:22px}.static-story-copy h3{font-size:23px}.static-story-image{padding:6px}}
@@ -318,15 +318,12 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 .nx-dragon-stage,.nx-dragon-depth,.nx-dragon-canvas,.nx-dragon-plate{transform:none!important;opacity:1!important}
 .nx-dragon-bottom i:after{display:none}
 
-.nx-newsletter{margin:22px 0;max-width:460px;color:#040404}.nx-newsletter-title{display:block;font:600 21px/1.2 var(--body),Arial,sans-serif;letter-spacing:-.5px}.nx-newsletter .nx-newsletter-intro{font:13px/1.6 var(--body),Arial,sans-serif;color:#656565;margin:8px 0 15px}.nx-newsletter-entry{display:flex;align-items:stretch;border:1px solid #bfbfbf;border-radius:3px;background:#fff}.nx-newsletter-entry input{width:100%;min-width:0;flex:1;border:0;background:transparent;padding:14px 12px;color:#040404;font:13px/1.4 var(--body),Arial,sans-serif}.nx-newsletter-entry button{flex-shrink:0;border:0;background:#ec0000;color:white;padding:13px 16px;font:600 13px/1.4 var(--body),Arial,sans-serif;border-radius:0 2px 2px 0}.nx-newsletter-entry button span{margin-left:9px}.nx-newsletter-consent{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font:11px/1.6 var(--body),Arial,sans-serif;color:#626262}.nx-newsletter-consent input{margin:3px 0 0;accent-color:#ec0000;flex-shrink:0;width:14px;height:14px}.nx-newsletter .nx-newsletter-privacy{margin:6px 0 0;font:11px/1.5 var(--body),Arial,sans-serif}.nx-newsletter .nx-newsletter-privacy a{display:inline;text-decoration:underline;text-underline-offset:3px;color:#626262}.nx-newsletter-honey{display:none!important}@media(max-width:600px){.footer-grid,.off-footer-grid{grid-template-columns:1fr 1fr!important}.footer-grid>div:first-child,.off-footer-grid>div:first-child{grid-column:1/-1}.nx-newsletter{max-width:100%}.nx-newsletter-entry button{padding-inline:12px}.nx-newsletter-entry input{font-size:16px}}
+/* Refined architecture diagrams, shared across all product capabilities. */
+.capability-illustration{border:1px solid #ded8d1;border-radius:10px;overflow:hidden;background:#faf8f5;box-shadow:0 8px 28px #35241606}
+.capability-illustration picture{display:block}.capability-illustration img{display:block;width:100%;height:auto;min-height:0}
+.capability-illustration figcaption{background:#fffdfb;color:#62584d;border-top:1px solid #e4ddd5;padding:17px 24px;font-size:13px;line-height:1.65}
+@media(max-width:600px){.capability-illustration img{min-height:0;aspect-ratio:400/738}.capability-illustration figcaption{padding:15px 18px;font-size:12px}.catalog-modules article{padding:16px}.capability-illustration{margin-bottom:24px}}
 
-
-.nx-newsletter-status{font-size:13px;line-height:1.5;margin-top:12px;min-height:20px}.nx-newsletter button:disabled{opacity:.6;cursor:wait}
-
-/* Shared Nexra branding hierarchy. */
-.nx-header .nx-wordmark{width:190px;height:70px}
-.nx-cyber-stages>.wrap{display:block;padding-block:22px}
-.nx-cyber-stages .wrap>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px;font-size:13px;line-height:1.5}
-.nx-cyber-stages .wrap>div>span{white-space:normal;border-left:2px solid #ec0000;padding-left:12px}
-@media(max-width:750px){.nx-header .nx-wordmark{width:150px;height:60px}.nx-cyber-stages .wrap>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:12px}}
-@media(max-width:360px){.nx-header .nx-wordmark{width:132px;height:56px}}
+/* Cyber architecture panels remain confined to capability illustrations. */
+.capability-illustration{background:#0c1117;border:1px solid #38434c;border-radius:5px;box-shadow:0 12px 32px #0a101017}
+.capability-illustration figcaption{background:#121920;color:#b9c5cf;border-top:1px solid #38434c}

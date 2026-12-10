@@ -1,18 +1,22 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const seo = require('../content/seo.json');
-const vercel = require('../vercel.json');
 
-const sitemap = fs.readFileSync('out/sitemap.xml', 'utf8');
-const robots = fs.readFileSync('out/robots.txt', 'utf8');
+(async () => {
+const config = (await import('../next.config.mjs')).default;
+const rewrites = await config.rewrites();
+const redirects = await config.redirects();
+
+const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8');
+const robots = fs.readFileSync('public/robots.txt', 'utf8');
 const titles = new Set();
-const canonicalRoute = (vercel.rewrites || []).find(route =>
-  route.source === '/site/:page/' && route.destination === '/site/:page.html'
-);
-assert.ok(canonicalRoute, 'Vercel must serve canonical /site/<slug>/ URLs from exported .html files');
 
 for (const [slug, page] of Object.entries(seo.pages)) {
-  const path = slug === 'index' ? 'out/index.html' : `out/site/${slug}.html`;
+  const path = slug === 'index' ? '.next/server/app/index.html' : `public/site/${slug}.html`;
+  if (slug !== 'index') {
+    assert.ok(rewrites.some(r => r.source === `/site/${slug}/` && r.destination === `/site/${slug}.html`), slug + ' canonical route');
+    assert.ok(redirects.some(r => r.source === `/site/${slug}.html` && r.destination === `/site/${slug}/` && r.permanent), slug + ' legacy redirect');
+  }
   const html = fs.readFileSync(path, 'utf8');
   const url = seo.origin + (slug === 'index' ? '/' : `/site/${slug}/`);
   const matchCount = pattern => (html.match(pattern) || []).length;
@@ -41,11 +45,13 @@ for (const [slug, page] of Object.entries(seo.pages)) {
 
 assert.equal((sitemap.match(/<loc>/g) || []).length, Object.keys(seo.pages).length);
 assert.ok(robots.includes('Sitemap: ' + seo.origin + '/sitemap.xml'));
-assert.ok(fs.existsSync('out/site/assets/nexra-logo.png'));
-const automation = fs.readFileSync('out/site/automation.html', 'utf8');
+assert.ok(fs.existsSync('public/site/assets/nexra-logo.png'));
+const automation = fs.readFileSync('public/site/automation.html', 'utf8');
 assert.ok(automation.includes('id="cybersecurity-automation-guide"'), 'automation explainer must be exported');
 assert.ok(automation.includes('What is cybersecurity automation?'), 'automation page needs a clear definition');
 assert.ok(automation.includes('What is the difference between cybersecurity automation and SOAR?'), 'automation FAQ must be present');
 assert.equal((automation.match(/id="cybersecurity-automation-guide"/g) || []).length, 1, 'automation guide is not duplicated');
 assert.ok(robots.includes('User-agent: OAI-SearchBot'), 'allow ChatGPT search crawler');
 console.log('PASS: ' + titles.size + ' pages with canonical routes, metadata, structured data, sitemap and robots.');
+
+})().catch(error => { console.error(error); process.exitCode = 1; });

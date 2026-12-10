@@ -1,3 +1,4 @@
+require('./scripts/generate-capability-diagrams.cjs');
 const fs = require('fs');
 const ts = require('typescript');
 for(const ext of ['.ts','.tsx']) require.extensions[ext] = (mod,file) => mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,file);
@@ -54,6 +55,13 @@ const hostedLinks = html => html.replace(/\b(href|src|poster|action)="([^\"]+)"/
     return attribute + '="' + destination + (fragment ? '#' + fragment : '') + '"';
   }
   return attribute + '="/site/' + value + '"';
+}).replace(/\b(srcset|imagesrcset)="([^"]+)"/gi, (_, attribute, value) => {
+  const candidates = value.split(',').map(candidate => {
+    const [url, ...descriptor] = candidate.trim().split(/\s+/);
+    const hosted = /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(url) ? url : '/site/' + url;
+    return [hosted, ...descriptor].join(' ');
+  });
+  return attribute + '="' + candidates.join(', ') + '"';
 }).replace(/url\((['"]?)assets\//g, 'url($1/site/assets/');
 
 const tokenCss = fs.readFileSync('app/tokens.css','utf8');
@@ -121,21 +129,6 @@ for (const file of ['site/automation.html', 'public/site/automation.html']) {
   }
   document = document.replace(marker, automationGuide + marker);
   fs.writeFileSync(file, document);
-}
-
-// Keep every generated footer and the native/AJAX subscription form in sync.
-const {NewsletterSignup}=require('./components/NewsletterSignup.tsx');
-fs.copyFileSync('public/site/assets/newsletter.js','site/assets/newsletter.js');
-for(const filename of fs.readdirSync('site').filter(name=>name.endsWith('.html'))) {
- let html=fs.readFileSync('site/'+filename,'utf8');
- html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/g, footer => {
-  const signup=localLinks(render(NewsletterSignup,{}));
-  if(footer.includes('class="nx-newsletter"')) return footer.replace(/<form\b[^>]*class="nx-newsletter"[\s\S]*?<\/form>/,signup);
-  return footer.replace(/<a\b[^>]*href="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>/,signup);
- });
- if(!html.includes('assets/newsletter.js')) html=html.replace('</body>','<script defer src="assets/newsletter.js"></script></body>');
- fs.writeFileSync('site/'+filename,html);
- if(filename!=='index.html') fs.writeFileSync('public/site/'+filename,hostedLinks(html));
 }
 
 require('./scripts/generate-seo.cjs');

@@ -7,7 +7,7 @@
       const button=form.querySelector('button');
       const status=form.querySelector('[role="status"]');
       if(button.disabled || !form.reportValidity()) return;
-      button.disabled=true;status.textContent='Sending your request?';
+      button.disabled=true;status.textContent='Sending your request...';
       try {
         const response=await fetch('/api/newsletter/', {method:'POST',headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)),signal:AbortSignal.timeout(25000)});
         const data=await response.json();

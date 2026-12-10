@@ -12,13 +12,13 @@ export function HomeHero() {
     <DragonArtwork/>
     <div className="wrap nx-dragon-overline"><span>CONTINUOUS THREAT EXPOSURE MANAGEMENT</span><span>NEXRA SECURITY</span></div>
     <div className="wrap nx-dragon-content">
-      <p className="nx-dragon-eyebrow">AI-powered cybersecurity.</p>
-      <h1>One platform.<br/>Find. Fix. Verify.</h1>
-      <p className="nx-dragon-description">Unify security findings. Prioritise the risks that matter. Track every fix to verification, with AI that acts under your control.</p>
+      <p className="nx-dragon-eyebrow">Your exposures.</p>
+      <h1>One connected<br/>platform.</h1>
+      <p className="nx-dragon-description">Connect your tools, AI and security team. <br/>Bring clarity to exposure. Keep remediation moving.</p>
       <div className="nx-dragon-actions"><a className="nexra-button" href={page("demo")}>Book a demo <span aria-hidden="true">&#8599;</span></a><a href="#capabilities">Explore the platform <span aria-hidden="true">&#8594;</span></a></div>
       <p className="nx-dragon-audience">For enterprise security teams &amp; MSSPs.</p>
     </div>
-    <div className="nx-dragon-bottom nx-cyber-stages"><div className="wrap"><span>NEXRA SECURITY / ONE CONNECTED PLATFORM</span><div><span>Uncover hidden exposures</span><span>Prioritise exploitable threats</span><span>Orchestrate cyber defence</span><span>Verify every fix</span></div></div></div>
+    <div className="nx-dragon-bottom"><div className="wrap"><span>FROM EXPOSURE TO ACTION.</span><div><span><b>01</b> Discover</span><i/><span><b>02</b> Prioritize</span><i/><span><b>03</b> Verify</span></div></div></div>
   </section>;
 }
 
