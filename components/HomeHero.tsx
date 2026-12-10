@@ -12,9 +12,9 @@ export function HomeHero() {
     <DragonArtwork/>
     <div className="wrap nx-dragon-overline"><span>CONTINUOUS THREAT EXPOSURE MANAGEMENT</span><span>NEXRA SECURITY</span></div>
     <div className="wrap nx-dragon-content">
-      <p className="nx-dragon-eyebrow">Your exposures.</p>
-      <h1>One connected<br/>platform.</h1>
-      <p className="nx-dragon-description">Connect your tools, AI and security team. <br/>Bring clarity to exposure. Keep remediation moving.</p>
+      <p className="nx-dragon-eyebrow">One platform.</p>
+      <h1>Expose cyber risk.<br/>Verify every fix.</h1>
+      <p className="nx-dragon-description">Unify security findings, prioritise exploitable threats, and automate remediation—from discovery to verified closure.</p>
       <div className="nx-dragon-actions"><a className="nexra-button" href={page("demo")}>Book a demo <span aria-hidden="true">&#8599;</span></a><a href="#capabilities">Explore the platform <span aria-hidden="true">&#8594;</span></a></div>
       <p className="nx-dragon-audience">For enterprise security teams &amp; MSSPs.</p>
     </div>
