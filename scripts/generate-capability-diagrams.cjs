@@ -1,31 +1,11 @@
-const fs=require('fs');
-const diagrams=require('../content/capability-diagrams.json');
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const paths={
- shield:'M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6L12 2Zm-5 10 3 3 7-7',
- clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',
- branch:'M6 3v12a4 4 0 0 0 4 4h8M6 8h8a4 4 0 0 0 4-4M3 3h6M15 4h6M15 19h6',
- file:'M5 2h9l5 5v15H5V2Zm9 0v6h5M8 12h8m-8 4h8',
- cloud:'M6 18h12a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0-1 10Z',
- code:'m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18',
- people:'M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM2 22v-4a7 7 0 0 1 14 0v4M17 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 3 5v2',
- search:'M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm6 14 6 6',
- layers:'m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5',
- graph:'M5 5h14v14H5V5Zm0 0 14 14M5 19 19 5',
- target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 0v5m0 14v5M0 12h5m14 0h5',
- key:'M8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm4 9 9 9m-4-4 3-3m-6 0 3-3',
- chart:'M3 3v18h18M7 17v-5m5 5V7m5 10V3',
- link:'m10 14 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2'
-};
-function type(label){if(/schedule|timeline|history|SLA|retries/i.test(label))return 'clock';if(/approv|polic|tenant|scope|author|control|permission/i.test(label))return 'shield';if(/secret|credential|key|access|OIDC/i.test(label))return 'key';if(/owner|user|analyst|tester|client|parent/i.test(label))return 'people';if(/cloud|container|storage/i.test(label))return 'cloud';if(/code|repos|API|GraphQL/i.test(label))return 'code';if(/evidence|report|artifact|record|audit|ticket/i.test(label))return 'file';if(/scan|retest|validat|target/i.test(label))return 'target';if(/risk|impact|CVSS|critical|metric|quota|CISA/i.test(label))return 'chart';if(/rule|condition|workflow|action|queue/i.test(label))return 'branch';if(/sync|connect|webhook|delivery/i.test(label))return 'link';if(/graph|relationship/i.test(label))return 'graph';return 'layers';}
-function icon(label,x,y,size=24,color='#655b55'){return `<g transform="translate(${x} ${y}) scale(${size/24})" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[type(label)]}"/></g>`;}
-function text(x,y,t,size=14,color='#24201d',weight=400,anchor='start'){return `<text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}">${esc(t)}</text>`;}
-function card(x,y,w,label,index,output=false){return `<g transform="translate(${x} ${y})"><path d="M9 0H${w-18}L${w} 18V64H0V9Z" fill="${output?'#1b171a':'#141a20'}" stroke="${output?'#744044':'#3d4a55'}"/><path d="M0 20V9L9 0H29M${w-29} 64H${w}V44" fill="none" stroke="${output?'#ff514c':'#a0acb6'}" stroke-width="1.6"/><rect x="12" y="14" width="36" height="36" rx="3" fill="${output?'#361b20':'#212c35'}"/>${icon(label,20,22,20,output?'#ff7971':'#c4d2dd')}${text(60,37,label,13,'#f0f3f5',600)}<path d="M60 49h${Math.min(label.length*4,w-85)}" stroke="${output?'#744044':'#3d4a55'}" stroke-width="2"/><circle cx="${w-12}" cy="51" r="2" fill="${output?'#ff514c':'#829cae'}"/></g>`;}
-function core(d,x,y,w,h){return `<g transform="translate(${x} ${y})"><path d="M-8 25V-8H25m${w-50} 0h33v33M-8 ${h-25}v33h33m${w-50} 0h33v-33" fill="none" stroke="#924048" stroke-width="1.2"/><path d="M18 0H${w-18}L${w} 18V${h-18}L${w-18} ${h}H18L0 ${h-18}V18Z" fill="url(#core)" stroke="#ec0000" stroke-width="1.5"/><path d="M22 6h${w-44}" stroke="#ff625a" stroke-width="2"/>${[0,1,2,3,4].map(i=>`<path d="M-6 ${h/2-24+i*12}h6M${w} ${h/2-24+i*12}h6" stroke="#aa7272" stroke-width="2"/>`).join('')}<path d="M${w/2-28} 28h56v48h-56Z" fill="#2c1b20" stroke="#9f4248"/>${icon(d.core,w/2-14,38,28,'#ff8a7e')}<path d="M${w/2-36} 38h8m-8 12h8m-8 12h8m56-24h8m-8 12h8m-8 12h8" stroke="#9f4248"/>${text(w/2,97,'NEXRA / SECURITY CORE',9,'#f39c94',700,'middle')}${text(w/2,124,d.core,18,'#fff',700,'middle')}<path d="M20 ${h-37}h${w-40}" stroke="#542e35"/>${text(w/2,h-17,'CONTEXT  /  CONTROL  /  ACTION',8,'#c6a6ab',400,'middle')}</g>`;}
-function document(d,mobile=false){const w=mobile?400:960,h=mobile?738:420;let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(d.title)} architecture</title><desc>${esc(d.inputs.join(', '))} connect through ${esc(d.core)} to ${esc(d.outputs.join(', '))}.</desc><defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#151b22"/><stop offset="1" stop-color="#090d12"/></linearGradient><linearGradient id="core" x2="1" y2="1"><stop stop-color="#301b23"/><stop offset="1" stop-color="#13171c"/></linearGradient><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="m0 0 8 4-8 4" fill="none" stroke="#ec615c" stroke-width="1.4"/></marker><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8ca5b40b"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#paper)"/><rect width="${w}" height="${h}" fill="url(#grid)"/><path d="M0 73H${w}M0 ${h-41}H${w}" stroke="#ffffff08"/>`;
-s+=`<rect x="24" y="25" width="3" height="21" fill="#ec0000"/>${text(37,40,d.title.toUpperCase(),mobile?12:14,'#e2e9ef',700)}${text(w-24,40,String(d.id).padStart(2,'0'),11,'#8495a3',400,'end')}<path d="M24 61H${w-24}" stroke="#39434c"/>`;
-if(!mobile){s+=text(25,91,'INPUT SIGNALS',9,'#8d9eac',700)+text(681,91,'CAPABILITIES',9,'#8d9eac',700);for(let i=0;i<3;i++){let y=110+i*85;s+=`<path d="M279 ${y+32}H316V226H350M610 226H648V${y+32}H681" fill="none" stroke="#536372" stroke-width="1.3"/><path d="M661 ${y+32}H679" fill="none" stroke="#ec615c" marker-end="url(#arrow)"/>`;s+=card(25,y,254,d.inputs[i],i)+card(681,y,254,d.outputs[i],i,true);}s+=core(d,350,129,260,194);s+=`<circle cx="316" cy="226" r="3" fill="#ec615c"/><circle cx="648" cy="226" r="3" fill="#ec615c"/>${text(25,395,'PRODUCT ARCHITECTURE',9,'#8495a3')}${text(935,395,'CONNECTED SECURITY ARCHITECTURE',9,'#8495a3',400,'end')}`;
-}else{s+=text(24,85,'INPUT SIGNALS',9,'#8d9eac',700);for(let i=0;i<3;i++)s+=card(24,100+i*72,352,d.inputs[i],i);s+=`<path d="M200 308v25m0 185v24" fill="none" stroke="#ec615c" marker-end="url(#arrow)"/>`;s+=core(d,70,333,260,180);s+=text(24,553,'CAPABILITIES',9,'#8d9eac',700);for(let i=0;i<3;i++){s+=`<g transform="translate(24 ${567+i*49})"><rect width="352" height="41" rx="6" fill="#1b171a" stroke="#744044"/>${icon(d.outputs[i],12,10,20,'#ff7971')}${text(44,26,d.outputs[i],13,'#f0f3f5',600)}</g>`;}s+=text(24,730,'PRODUCT ARCHITECTURE / '+String(d.id).padStart(2,'0'),8,'#8495a3');}
-return s+'</svg>';}
-for(const d of diagrams){for(const mobile of [false,true]){const name=`capability-${d.id}${mobile?'-mobile':''}.svg`;for(const dir of ['public/site/assets','site/assets'])fs.writeFileSync(`${dir}/${name}`,document(d,mobile));}}
-console.log(`Generated ${diagrams.length} architecture diagrams in desktop and mobile layouts.`);
+// Keep both static entry points in sync with the original artwork.
+const fs = require('node:fs');
+const diagrams = require('../content/capability-diagrams.json');
+for (const { id } of diagrams) {
+  const name = 'capability-' + id;
+  const source = 'public/site/assets/' + name + '.svg';
+  fs.copyFileSync(source, 'site/assets/' + name + '.svg');
+  for (const directory of ['public/site/assets', 'site/assets']) {
+    fs.copyFileSync(source, directory + '/' + name + '-mobile.svg');
+  }
+}
