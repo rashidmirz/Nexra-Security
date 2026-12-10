@@ -18,7 +18,7 @@ export function HomeHero() {
       <div className="nx-dragon-actions"><a className="nexra-button" href={page("demo")}>Book a demo <span aria-hidden="true">&#8599;</span></a><a href="#capabilities">Explore the platform <span aria-hidden="true">&#8594;</span></a></div>
       <p className="nx-dragon-audience">For enterprise security teams &amp; MSSPs.</p>
     </div>
-    <div className="nx-dragon-bottom"><div className="wrap"><span>YOUR TOOLS. YOUR TEAM. ONE SECURITY WORKFLOW.</span><div><span><b>01</b> Discover</span><i/><span><b>02</b> Prioritize</span><i/><span><b>03</b> Fix &amp; verify</span></div></div></div>
+    <div className="nx-dragon-bottom nx-cyber-stages"><div className="wrap"><span>NEXRA SECURITY / ONE CONNECTED PLATFORM</span><div><span>Uncover hidden exposures</span><span>Prioritise exploitable threats</span><span>Orchestrate cyber defence</span><span>Verify every fix</span></div></div></div>
   </section>;
 }
 
