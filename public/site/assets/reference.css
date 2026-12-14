@@ -312,7 +312,7 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 .nx-dragon-flight-layer{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none!important;contain:strict}.nx-dragon-flight-layer .nx-dragon-flyer{position:absolute}
 
 /* Keep legacy effects disabled outside the new entrance. */
-.nx-dragon-hero :not(.nx-dragon-art,.nx-reveal-text,.nx-slices), .nx-dragon-hero :not(.nx-slices)::before, .nx-dragon-hero :not(.nx-slices)::after{animation:none!important;transition:none!important}
+.nx-dragon-hero :not(.nx-dragon-shot,.nx-fold-trail path,.nx-fold-eye,.nx-reveal-text,.nx-slices), .nx-dragon-hero :not(.nx-slices)::before, .nx-dragon-hero :not(.nx-slices)::after{animation:none!important;transition:none!important}
 .nx-dragon-stage,.nx-dragon-depth,.nx-dragon-canvas,.nx-dragon-plate{transform:none!important;opacity:1!important}
 .nx-dragon-bottom i:after{display:none}
 
@@ -332,9 +332,7 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 @media(max-width:400px){.nx-dragon-actions{flex-wrap:wrap}.nx-dragon-content h1{letter-spacing:-.8px!important}}
 /* One entrance per load. The original text is the resting state. */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .nx-dragon-art {
-    animation: nx-lift 950ms cubic-bezier(.2,.75,.18,1);
-  }
+
   .nx-reveal-line {
     display: inline-block;
     position: relative;
@@ -372,10 +370,6 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
     }
   }
 }
-@keyframes nx-lift {
-  from {clip-path: polygon(0 100%,100% 100%,100% 100%,0 100%)}
-  to {clip-path: polygon(0 -20%,100% 0,100% 100%,0 100%)}
-}
 @keyframes nx-align {
   from {opacity: 0; transform: translateX(var(--offset))}
   to {opacity: 1; transform: translateX(0)}
@@ -385,4 +379,65 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 @keyframes nx-sweep {
   from {background-position: 100% 0; -webkit-text-fill-color: transparent}
   to {background-position: 0 0; -webkit-text-fill-color: transparent}
+}
+
+.nx-dragon-shot {
+  position: relative;
+  height: 100%;
+  transform-origin: 60% 34%;
+}
+.nx-fold-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.nx-fold-trail path, .nx-fold-eye { opacity: 0; }
+.nx-fold-trail {
+  fill: none;
+  stroke: #fff0d6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 13 100;
+}
+@media (min-width:751px) and (max-width:1100px) {
+  .nx-dragon-shot .nx-dragon-plate {object-position: center;}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .nx-dragon-shot {
+    animation: nx-unveil 1.55s cubic-bezier(.18,.8,.18,1) both,
+               nx-camera 10s 1.55s ease-in-out infinite;
+  }
+  .nx-fold-trail path {
+    animation: nx-fold-pass 6.8s .25s linear infinite;
+  }
+  .nx-fold-trail path:nth-child(2) {animation-delay:1.15s}
+  .nx-fold-trail path:nth-child(3) {animation-delay:.88s}
+  .nx-fold-trail path:nth-child(4) {animation-delay:1.52s}
+  .nx-fold-eye {animation: nx-eye-pulse 6.8s 2s ease-in-out infinite}
+}
+@keyframes nx-unveil {
+  from {clip-path:inset(99% 0 0); transform:scale(1.14)}
+  62% {clip-path:inset(0)}
+  to {clip-path:inset(0); transform:scale(1)}
+}
+@keyframes nx-camera {
+  0%,100% {scale:1}
+  50% {scale:1.028}
+}
+@keyframes nx-fold-pass {
+  0% {stroke-dashoffset:13; opacity:0}
+  3% {opacity:.85}
+  15% {opacity:.65}
+  19%,100% {stroke-dashoffset:-100; opacity:0}
+}
+@keyframes nx-eye-pulse {
+  0%,16%,100% {opacity:0}
+  5% {opacity:.95}
+}
+@media (max-width:750px) {
+  .nx-dragon-hero .nx-dragon-art {margin-top:36px}
+  .nx-dragon-shot {transform-origin:60% 5%}
 }
