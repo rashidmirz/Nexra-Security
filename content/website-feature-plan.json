@@ -1,0 +1,43 @@
+{
+  "approach": "Expand existing pages; preserve current hero, navigation and page count",
+  "source": "Owner-supplied feature inventory",
+  "placements": {
+    "A": "platform",
+    "B": "ai",
+    "C": "ai",
+    "D": "assets",
+    "E": "platform",
+    "F": "risk",
+    "G": "validation",
+    "H": "automation",
+    "I": "scanning",
+    "J": "scanning",
+    "K": "soc",
+    "L": "soc",
+    "M": "soc",
+    "N": "readiness",
+    "O": "ptaas",
+    "P": "readiness",
+    "Q": "enterprise",
+    "R": "developers"
+  },
+  "counts": {
+    "serviceChoices": 37,
+    "aiProviders": 4,
+    "registeredScannerAdapters": 13,
+    "importFormats": 26,
+    "frameworks": 6
+  },
+  "excludedFromMarketingProof": [
+    "Internal QA metrics",
+    "Private deployment addresses",
+    "Customer claims without permission"
+  ],
+  "pendingDeployment": [
+    "Workflow Resume fix",
+    "Offline PyPI component review",
+    "Experimental AI Shield detection enhancements",
+    "AI Shield review-quality measurements",
+    "AI gateway review interface changes"
+  ]
+}

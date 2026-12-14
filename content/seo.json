@@ -49,7 +49,7 @@
     },
     "integrations": {
       "title": "Cybersecurity Tools & Integrations | Nexra Security",
-      "description": "Explore 38 coded Nexra integration types across ticketing, cloud, code and security tools. Review supported capabilities for each connector.",
+      "description": "Explore 37 Nexra integration service choices across ticketing, cloud, code and security tools. Review supported capabilities for each connector.",
       "lastmod": "2026-12-14"
     },
     "validation": {
@@ -64,7 +64,7 @@
     },
     "readiness": {
       "title": "Compliance Readiness & Security Evidence | Nexra Security",
-      "description": "Connect security evidence with PCI DSS, ISO 27001, SOC 2, HIPAA and NIST control mappings. Support compliance review and assessor readiness.",
+      "description": "Connect security evidence with PCI DSS, ISO 27001, SOC 2, HIPAA, NIST CSF and CIS Controls control mappings. Support compliance review and assessor readiness.",
       "lastmod": "2026-12-14"
     },
     "industries": {

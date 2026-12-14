@@ -8,13 +8,13 @@ const groups = [
   { label: "Products", title: "From exposure to evidence.", description: "Explore the tools that connect discovery, decisions and verified fixes.", feature: ["Explore the platform", "platform"], links: [
     ["Platform", "platform", "Canonical exposures and verified fixes"],
     ["Asset Inventory & CAASM", "assets", "Discovery, ownership and asset relationships"],
-    ["Scanning & Ingestion", "scanning", "12 adapters and 20+ import tools and formats"],
+    ["Scanning & Ingestion", "scanning", "13 registered adapters and 26 import formats"],
     ["Risk Prioritization", "risk", "Vulnerability intelligence and business context"],
     ["SOC & AI Security", "soc", "Events, investigations and AI governance"],
     ["APIs & Extensibility", "developers", "REST, GraphQL and custom connectors"],
     ["AI Worker", "ai", "Source-backed recommendations"],
     ["Automation", "automation", "Policies, owners and next actions"],
-    ["Integrations", "integrations", "38 coded integration types"],
+    ["Integrations", "integrations", "37 integration service choices"],
     ["Validation", "validation", "Assessments, retests and reporting"],
   ] },
   { label: "Solutions", title: "Security for your operation.", description: "Find the right workflow for your teams, industry and review requirements.", feature: ["Explore the benefits", "benefits"], links: [

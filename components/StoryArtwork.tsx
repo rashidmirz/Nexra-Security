@@ -92,7 +92,7 @@ function IntegrationsArt({phase}: {phase:number}) {
     {tools.map((tool,i)=><Panel key={tool.name} x={tool.x} y={tool.y} w={142} h={86} title={tool.name} active={phase===0&&i===0}><Label x={16} y={66} small>{tool.tag}</Label></Panel>)}
     <g transform="translate(322 203)" className="art-connector-core"><path d="m0-67 58 34v66L0 67l-58-34v-66Z" className="art-core"/><image href="/site/assets/nexra-mark.svg" x="-23" y="-31" width="46" height="54"/></g>
     <Label x={322} y={301} anchor="middle">{["Choose a source","Map the fields","Review permissions","Validate the handoff"][phase]}</Label>
-    <Label x={322} y={394} anchor="middle" small>38 INTEGRATION TYPES / OPERATIONS VARY</Label>
+    <Label x={322} y={394} anchor="middle" small>37 SERVICE CHOICES / OPERATIONS VARY</Label>
   </>;
 }
 

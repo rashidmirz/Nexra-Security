@@ -1,3 +1,4 @@
+import {WebsiteFeatures,WebsiteFeatureMap} from "./WebsiteFeatures";
 import {SiteFooter} from "./SiteFooter";
 import { ToolLogo } from "./ToolLogo";
 import { OfferingStage, MotionExplainer } from "./MotionExplainer";
@@ -58,16 +59,17 @@ const categoryContext:Record<string,string>={
 };
 function ConnectorDirectory() {
   return <div className="off-directory" data-connector-directory="">
-    <div className="integration-context"><h3>Connect your tools. Preserve their context.</h3><p>The product overview lists 38 coded integration types. Each supports a different combination of health checks, inbound sync, normalization, ticket operations, webhooks and outbound actions.</p><div><article><h4>Tenant-specific credentials</h4><p>Credentials are encrypted at rest and write-only through the API.</p></article><article><h4>Operational visibility</h4><p>Many connectors provide scheduled synchronization, failure tracking and retries.</p></article><article><h4>Scope each connection</h4><p>Confirm the supported operations for your selected connector with the Nexra team.</p></article></div></div>
+    <div className="integration-context"><h3>Connect your tools. Preserve their context.</h3><p>The product overview lists 37 integration service choices. Each supports a different combination of health checks, inbound sync, normalization, ticket operations, webhooks and outbound actions.</p><div><article><h4>Tenant-specific credentials</h4><p>Credentials are encrypted at rest and write-only through the API.</p></article><article><h4>Operational visibility</h4><p>Many connectors provide scheduled synchronization, failure tracking and retries.</p></article><article><h4>Scope each connection</h4><p>Confirm the supported operations for your selected connector with the Nexra team.</p></article></div></div>
+    <aside className="wf-note"><strong>Connection availability</strong><p>These 37 service choices have different implementation and verification levels. Live synchronization, ticketing and notifications require credentials and deployment validation.</p></aside><h3>AI provider choices</h3><div className="wf-provider-list">{["OpenAI","Google Gemini","Anthropic","OpenRouter"].map(name=><span key={name}>{name}</span>)}</div><p>AI providers are separate from integration service choices. Generative AI needs a configured provider. The platform also includes 26 file import formats; confirm the format and version needed for your workflow.</p>
     <div className="off-directory-controls">
       <div className="off-filter-buttons" role="group" aria-label="Filter connectors">
         {["All",...Array.from(new Set(connectors.map(c=>c.category)))].map(category=><button key={category} type="button" data-category={category} aria-pressed={category==="All"}>{category}</button>)}
       </div>
       <label className="off-search"><span>Search connectors</span><input type="search" data-connector-search="" placeholder="Search by name" autoComplete="off"/></label>
     </div>
-    <p className="off-result-count" role="status" data-connector-count="">38 integration types</p>
+    <p className="off-result-count" role="status" data-connector-count="">37 integration service choices</p>
     <div className="off-connector-grid">{connectors.map(connector=><article className="off-connector" key={connector.name} data-connector-name={connector.name} data-connector-category={connector.category}>
-      <ToolLogo name={connector.name}/><div className="off-connector-top"><span className="off-tool-name">{connector.name}</span><span className="off-status">Included type</span></div>
+      <ToolLogo name={connector.name}/><div className="off-connector-top"><span className="off-tool-name">{connector.name}</span><span className="off-status">Configuration required</span></div>
       <p className="off-category">{connector.category}</p><p>{categoryContext[connector.category] || "Connect this source to your security operation."}</p>
       <a href={sales}>Discuss this connection</a>
     </article>)}</div>
@@ -122,7 +124,7 @@ export function OfferingPage({slug}: {slug: string}) {
         <div className="off-section-head"><div><h2>{offering.overview}</h2></div><p>{offering.summary}</p></div>
         <div className="off-capabilities" id={slug==="ai"?"how":slug==="automation"?"examples":undefined}>{offering.capabilities.map(([title,description],i)=><article key={title}><Icon index={i}/><h3>{title}</h3><p>{description}</p></article>)}</div>
       </div></section>
-      {slug==="platform"&&<CatalogLanding full/>}<CatalogSections slug={slug}/><Workflow offering={offering} slug={slug}/>
+      {slug==="platform"&&<WebsiteFeatureMap/>}<CatalogSections slug={slug}/><WebsiteFeatures slug={slug}/><Workflow offering={offering} slug={slug}/>
       <section className="off-section off-light" id="explore"><div className="off-wrap">
         <div className="off-section-head"><div><h2>{offering.detailTitle}</h2></div><p>{offering.detailIntro}</p></div>
         {slug==="integrations"?<ConnectorDirectory/>:slug==="industries"?<IndustrySelector/>:slug==="compare"?<ComparisonGuide/>:
