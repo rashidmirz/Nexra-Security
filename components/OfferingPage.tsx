@@ -1,7 +1,7 @@
 import {SiteFooter} from "./SiteFooter";
 import { ToolLogo } from "./ToolLogo";
 import { OfferingStage, MotionExplainer } from "./MotionExplainer";
-import { CatalogSections } from "./ProductCatalog";
+import { CatalogSections, CatalogLanding } from "./ProductCatalog";
 import connectors from "../content/connector-catalog.json";
 import type { StoryTopic } from "./StoryArtwork";
 import { email, integrations, page, sales } from "../content/home";
@@ -109,7 +109,7 @@ export function OfferingPage({slug}: {slug: string}) {
     <main id="main">
       <section className="off-hero" id="overview"><div className="off-wrap off-hero-grid">
         <div className="off-hero-copy">
-          <p className="off-breadcrumb">{offering.category}<span>/</span>{offering.name}</p>
+          <nav className="audit-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>{offering.category}</span><span aria-hidden="true">/</span><span>{offering.name}</span></nav>
           <h1>{offering.heading}<br/><em>{offering.emphasis}</em></h1>
           <p className="off-intro">{offering.intro}</p>
           <div className="off-actions"><a className="nx-demo" href={page("demo")}>Book a demo</a><a className="off-text-link" href="#workflow">Explore the workflow</a></div>
@@ -122,7 +122,7 @@ export function OfferingPage({slug}: {slug: string}) {
         <div className="off-section-head"><div><h2>{offering.overview}</h2></div><p>{offering.summary}</p></div>
         <div className="off-capabilities" id={slug==="ai"?"how":slug==="automation"?"examples":undefined}>{offering.capabilities.map(([title,description],i)=><article key={title}><Icon index={i}/><h3>{title}</h3><p>{description}</p></article>)}</div>
       </div></section>
-      <CatalogSections slug={slug}/><Workflow offering={offering} slug={slug}/>
+      {slug==="platform"&&<CatalogLanding full/>}<CatalogSections slug={slug}/><Workflow offering={offering} slug={slug}/>
       <section className="off-section off-light" id="explore"><div className="off-wrap">
         <div className="off-section-head"><div><h2>{offering.detailTitle}</h2></div><p>{offering.detailIntro}</p></div>
         {slug==="integrations"?<ConnectorDirectory/>:slug==="industries"?<IndustrySelector/>:slug==="compare"?<ComparisonGuide/>:

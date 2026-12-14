@@ -3,7 +3,7 @@ document.querySelectorAll('.nx-header').forEach(function mountNavigation(header)
     const options = { signal: controller.signal };
     const groups = Array.from(header.querySelectorAll(".nx-group"));
     const mobile = header.querySelector(".nx-mobile");
-    const desktop = window.matchMedia("(min-width: 851px)");
+    const desktop = window.matchMedia("(min-width: 1101px)");
     mobile?.addEventListener('toggle', () => {
         mobile.querySelector('summary')?.setAttribute('aria-label', mobile.open ? 'Close navigation' : 'Open navigation');
     }, options);

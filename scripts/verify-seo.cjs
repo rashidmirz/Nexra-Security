@@ -29,7 +29,11 @@ for (const [slug, page] of Object.entries(seo.pages)) {
   assert.ok(!/content="[^"]*noindex/i.test(html), slug + ' must be indexable');
   assert.ok(html.includes('property="og:title"'), slug + ' Open Graph title');
   assert.ok(html.includes('property="og:image"'), slug + ' Open Graph image');
-  assert.ok(html.includes('name="twitter:card"'), slug + ' Twitter card');
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), slug + ' large social card');
+  assert.ok(html.includes('nexra-social.webp'), slug + ' social preview');
+  assert.ok(!/href="\/site\/[a-z-]+\.html/.test(html), slug + ' no redirecting internal links');
+  assert.ok(!/\bCIN\b|U62011GJ|Sayan Hills|nexrasecurity@gmail\.com/i.test(html), slug + ' no registration details or old mailbox');
+  assert.ok(!/<form[^>]*action="mailto:/.test(html), slug + ' no mailto form');
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'), slug + ' sitemap entry');
   assert.ok(!titles.has(page.title), slug + ' title must be unique');
   titles.add(page.title);

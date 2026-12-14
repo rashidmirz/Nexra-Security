@@ -3,7 +3,7 @@ export function mountNavigation(header: HTMLElement) {
   const options = { signal: controller.signal };
   const groups = Array.from(header.querySelectorAll<HTMLDetailsElement>(".nx-group"));
   const mobile = header.querySelector<HTMLDetailsElement>(".nx-mobile");
-  const desktop = window.matchMedia("(min-width: 851px)");
+  const desktop = window.matchMedia("(min-width: 1101px)");
 
   mobile?.addEventListener('toggle',()=>{
     mobile.querySelector('summary')?.setAttribute('aria-label',mobile.open?'Close navigation':'Open navigation');

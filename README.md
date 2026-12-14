@@ -53,3 +53,12 @@ The canonical domain is configured in `content/seo.json` (currently `https://www
 ## Cybersecurity automation discoverability
 
 The /site/automation/ page includes an explainer with practical definitions, workflows, FAQ answers, and internal links. Its source content is `content/automation-seo.html`, which prebuild injects into portable and hosted pages. Avoid unsupported product claims and keep this content synchronized with real capabilities. Search crawlers (including OAI-SearchBot) may access the public site; appearing or ranking in AI answers is not guaranteed. Google does not require an `llms.txt` file. Review indexing in Search Console and the web server's bot access logs.
+
+
+## Website enquiry delivery
+
+Demo and partner enquiries POST to `/api/contact/`. The fixed sender and recipient are `sales@nexrasecurity.com`; the visitor address is used only as Reply-To. Set `SALES_SMTP_PASSWORD` in the Vercel Production environment to the sales mailbox password, then redeploy. Never store a password in source control. Without this variable, the endpoint returns 503 and the form displays the sales email fallback; it does not claim success.
+
+Run `npm run test:contact` for mocked delivery, validation, body-limit, consent and abuse-control tests (no emails sent). The in-memory rate limiter is best-effort per instance, not a globally durable anti-spam service. Production delivery must be checked separately with an approved real submission.
+
+Marketing and resource pages are generated from `content/marketing.ts`; product evaluation guides live in `content/product-guides.ts`. Do not edit generated HTML as the source of truth. Update a page's `lastmod` in `content/seo.json` when its substantive content changes.

@@ -3,7 +3,7 @@ import { page } from "../content/home";
 function DragonArtwork() {
   return <figure className="nx-dragon-art">
     <div className="nx-dragon-stage"><div className="nx-dragon-depth"><div className="nx-dragon-canvas">
-      <img className="nx-dragon-plate" src="/site/assets/nexra-dragon-editorial.webp" width="1672" height="941" loading="eager" alt="A sculptural red dragon formed from one continuous folded ribbon, rising above a landscape of connected ivory paths."/>
+      <img className="nx-dragon-plate" src="/site/assets/nexra-dragon-editorial.webp" width="1672" height="941" srcSet="/site/assets/nexra-dragon-640.webp 640w, /site/assets/nexra-dragon-1024.webp 1024w, /site/assets/nexra-dragon-editorial.webp 1672w" sizes="(max-width: 750px) 150vw, 100vw" loading="eager" fetchPriority="high" decoding="async" alt="A sculptural red dragon formed from one continuous folded ribbon, rising above a landscape of connected ivory paths."/>
     </div></div></div>
   </figure>;
 }
@@ -14,7 +14,7 @@ export function HomeHero() {
     <div className="wrap nx-dragon-content">
       <p className="nx-dragon-eyebrow">One platform.</p>
       <h1>Expose cyber risk.<br/>Verify every fix.</h1>
-      <p className="nx-dragon-description">Unify security findings, prioritise exploitable threats, and automate remediation—from discovery to verified closure.</p>
+      <p className="nx-dragon-description">Unify security findings, prioritize exploitable threats, and automate remediation—from discovery to verified closure.</p>
       <div className="nx-dragon-actions"><a className="nexra-button" href={page("demo")}>Book a demo <span aria-hidden="true">&#8599;</span></a><a href="#capabilities">Explore the platform <span aria-hidden="true">&#8594;</span></a></div>
       <p className="nx-dragon-audience">For enterprise security teams &amp; MSSPs.</p>
     </div>

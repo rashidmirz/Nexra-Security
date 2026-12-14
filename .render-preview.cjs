@@ -5,16 +5,13 @@ for(const ext of ['.ts','.tsx']) require.extensions[ext] = (mod,file) => mod._co
 const React=require('react');
 const markup=require('react-dom/server').renderToStaticMarkup(React.createElement(require('./app/page.tsx').default));
 const css=(fs.readFileSync('app/tokens.css','utf8')+fs.readFileSync('app/globals.css','utf8').replace(/^@tailwind .*?;$/gm,'')).replace(/\uFEFF/g,'');
-const productCss=(fs.readFileSync('public/site/assets/products.css','utf8')+fs.readFileSync('public/site/assets/motion.css','utf8')+fs.readFileSync('public/site/assets/site-theme.css','utf8')+fs.readFileSync('public/site/assets/stories.css','utf8')).replace(/\uFEFF/g,'');
+const productCss=(fs.readFileSync('public/site/assets/offerings.css','utf8')+fs.readFileSync('public/site/assets/products.css','utf8')+fs.readFileSync('public/site/assets/motion.css','utf8')+fs.readFileSync('public/site/assets/site-theme.css','utf8')+fs.readFileSync('public/site/assets/stories.css','utf8')).replace(/\uFEFF/g,'');
 const { mountMotion } = require('./components/motionPlayback.ts');
 const { mountNavigation } = require('./components/navigation.ts');
 fs.writeFileSync('public/site/assets/navigation.js', 'document.querySelectorAll(\'.nx-header\').forEach(' + mountNavigation.toString() + ');');
 fs.writeFileSync('public/site/assets/motion.js', 'document.querySelectorAll(\'[data-motion-demo]\').forEach(' + mountMotion.toString() + ');');
-const fonts=[['Chakra','chakra-petch',600],['Plex','ibm-plex-sans',400],['Plex','ibm-plex-sans',600]].map(([name,slug,weight])=>{
-const bytes=fs.readFileSync('node_modules/@fontsource/'+slug+'/files/'+slug+'-latin-'+weight+'-normal.woff2');
-return "@font-face{font-family:"+name+";font-weight:"+weight+";src:url(data:font/woff2;base64,"+bytes.toString('base64')+") format('woff2')}";
-}).join('');
-const reset=':root{--display:Chakra;--body:Plex}*{margin:0;padding:0}img,svg{display:block}h1,h2,h3{font-size:inherit}.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}';
+const fonts="";
+const reset=':root{--display:Arial;--body:Arial}*{margin:0;padding:0}img,svg{display:block}h1,h2,h3{font-size:inherit}.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}';
 const { mountFilm } = require('./components/filmPlayback.ts');
 const filmScript = '<script>(' + mountFilm.toString() + ')(document.querySelector("#incident-film"))</script>';
 for (const asset of ['nexra-mark.svg', 'nexra-logo.svg', 'infrastructure-hero.webp', 'infrastructure-intro.mp4', ...fs.readdirSync('public/site/assets').filter(name=>/-(overview\.mp4|poster\.png)$/.test(name))]) {
@@ -45,7 +42,7 @@ const { SiteHeader } = require('./components/SiteHeader.tsx');
 const { OfferingPage } = require('./components/OfferingPage.tsx');
 const { offerings } = require('./content/offerings.ts');
 const render = (component, props) => require('react-dom/server').renderToStaticMarkup(React.createElement(component,props));
-const localLinks = html => html.replaceAll('"/site/','"').replaceAll('href="/"','href="index.html"');
+const localLinks = html => html.replace(/(href=")\/site\/([a-z-]+)\/(#[^"]*)?"/g, (_,prefix,slug,hash)=>prefix+slug+'.html'+(hash||'')+'"').replaceAll('"/site/','"').replaceAll('href="/"','href="index.html"');
 // Hosted pages live at /site/<slug>/, while offline previews remain sibling HTML files.
 const hostedLinks = html => html.replace(/\b(href|src|poster|action)="([^\"]+)"/g, (match, attribute, value) => {
   if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value)) return match;
@@ -65,7 +62,7 @@ const hostedLinks = html => html.replace(/\b(href|src|poster|action)="([^\"]+)"/
 }).replace(/url\((['"]?)assets\//g, 'url($1/site/assets/');
 
 const tokenCss = fs.readFileSync('app/tokens.css','utf8');
-fs.writeFileSync('public/site/assets/inner-theme.css',fonts+tokenCss+':root{--body:Plex;--display:Chakra}*{box-sizing:border-box}');
+fs.writeFileSync('public/site/assets/inner-theme.css',tokenCss+':root{--body:Arial;--display:Arial}*{box-sizing:border-box}');
 for(const asset of ['products.css','walkthrough.js','inner-theme.css','offerings.css','offerings.js','motion.css','motion.js','site-theme.css','reference.css','stories.css','navigation.js']) fs.copyFileSync('public/site/assets/'+asset,'site/assets/'+asset);
 for(const filename of fs.readdirSync('site').filter(f=>f.endsWith('.html') && f!=='index.html')){
   const slug=filename.slice(0,-5);
@@ -110,7 +107,7 @@ fs.writeFileSync('.video-source/evidence.html', '<!doctype html><html lang="en">
 
 const {CatalogPage,catalogPages}=require('./components/ProductCatalog.tsx');
 for(const [slug,definition] of Object.entries(catalogPages)) {
- const styles=['inner-theme','products','offerings','motion','site-theme','stories','reference'].map(name=>'<link rel="stylesheet" href="assets/'+name+'.css">').join('');
+ const styles=['inner-theme','products','offerings','motion','site-theme','stories','reference','audit'].map(name=>'<link rel="stylesheet" href="assets/'+name+'.css">').join('');
  const document='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+definition.name+' | Nexra Security</title><meta name="description" content="'+definition.intro+'"><link rel="icon" href="assets/nexra-mark.svg">'+styles+'</head><body class="off-page"><a class="off-skip" href="#main">Skip to content</a>'+localLinks(render(SiteHeader,{current:slug}))+localLinks(render(CatalogPage,{slug}))+'<script defer src="assets/navigation.js"></script></body></html>';
  fs.writeFileSync('site/'+slug+'.html',document);fs.writeFileSync('public/site/'+slug+'.html',hostedLinks(document));
 }
@@ -129,6 +126,22 @@ for (const file of ['site/automation.html', 'public/site/automation.html']) {
   }
   document = document.replace(marker, automationGuide + marker);
   fs.writeFileSync(file, document);
+}
+
+
+// Render company, conversion and resource pages from the same components every build.
+const {MarketingPage}=require('./components/MarketingPage.tsx');
+const {marketing}=require('./content/marketing.ts');
+for(const slug of Object.keys(marketing)){
+ const styles=['inner-theme','products','offerings','site-theme','reference','audit'].map(name=>'<link rel="stylesheet" href="assets/'+name+'.css">').join('');
+ const document='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexra Security</title><link rel="icon" href="assets/nexra-mark.svg">'+styles+'</head><body class="off-page"><a class="off-skip" href="#main">Skip to content</a>'+localLinks(render(SiteHeader,{current:slug}))+localLinks(render(MarketingPage,{slug}))+'<script defer src="assets/navigation.js"></script><script defer src="assets/contact.js"></script></body></html>';
+ fs.writeFileSync('site/'+slug+'.html',document);fs.writeFileSync('public/site/'+slug+'.html',hostedLinks(document));
+}
+for(const asset of ['audit.css','contact.js'])fs.copyFileSync('public/site/assets/'+asset,'site/assets/'+asset);
+for(const folder of ['site','public/site'])for(const file of fs.readdirSync(folder).filter(f=>f.endsWith('.html'))){
+ const path=folder+'/'+file;let html=fs.readFileSync(path,'utf8');
+ if(!html.includes('assets/audit.css'))html=html.replace('</head>','<link rel="stylesheet" href="'+(folder==='site'?'assets/':'/site/assets/')+'audit.css"></head>');
+ fs.writeFileSync(path,html);
 }
 
 require('./scripts/generate-seo.cjs');

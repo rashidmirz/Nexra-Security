@@ -18,7 +18,8 @@ const groups = [
     ["Validation", "validation", "Assessments, retests and reporting"],
   ] },
   { label: "Solutions", title: "Security for your operation.", description: "Find the right workflow for your teams, industry and review requirements.", feature: ["Explore the benefits", "benefits"], links: [
-    ["Enterprise & MSSP", "enterprise", "Teams, clients and access controls"],
+    ["Enterprise", "enterprise", "Teams, access controls and evidence"],
+    ["MSSPs", "mssp", "Client workflows and service delivery"],
     ["Readiness", "readiness", "Requirements and evidence"],
     ["PTaaS & Engagements", "ptaas", "Scoped testing, collaboration and retests"],
     ["Industries", "industries", "Security in your business context"],
@@ -28,6 +29,7 @@ const groups = [
   { label: "Company", title: "Meet Nexra Security.", description: "Get to know the team, explore partnerships and talk through your requirements.", feature: ["About Nexra", "about"], links: [
     ["About Nexra", "about", "Meet Nexra Security"],
     ["Partners", "partners", "Work with our team"],
+    ["Trust center", "trust", "Security, privacy and disclosure"],
     ["Careers", "about#careers", "Explore opportunities"],
     ["FAQs", "about#faqs", "Your questions answered"],
     ["Legal", "legal", "Privacy and engagement terms"],
@@ -36,7 +38,7 @@ const groups = [
 
 function destination(path: string) {
   const [slug, anchor] = path.split("#");
-  return "/site/" + slug + ".html" + (anchor ? "#" + anchor : "");
+  return "/site/" + slug + "/" + (anchor ? "#" + anchor : "");
 }
 
 function Menus({current}: {current: string}) {
@@ -58,8 +60,8 @@ export function SiteHeader({current="index"}: {current?: string}) {
   }, []);
   return <header ref={root} className="nx-header"><div className="nx-bar">
     <a className="nx-brand" href="/" aria-label="Nexra Security home"><img className="nx-wordmark" src="/site/assets/nexra-logo.svg" alt="Nexra Security" width="170" height="64"/></a>
-    <nav className="nx-desktop" aria-label="Primary navigation"><Menus current={current}/></nav>
+    <nav className="nx-desktop" aria-label="Primary navigation"><Menus current={current}/><a className="nx-nav-link" href={destination("pricing")}>Pricing</a><a className="nx-nav-link" href={destination("resources")}>Resources</a></nav>
     <div className="nx-actions"><a href={sales}>Contact sales</a><a className="nx-demo" href={destination("demo")}>Book a demo</a></div>
-    <details className="nx-mobile"><summary aria-label="Open navigation"><span className="nx-menu-icon" aria-hidden="true"/></summary><nav aria-label="Mobile navigation"><Menus current={current}/><a className="nx-mobile-sales" href={sales}>Contact sales</a></nav></details>
+    <details className="nx-mobile"><summary aria-label="Open navigation"><span className="nx-menu-icon" aria-hidden="true"/></summary><nav aria-label="Mobile navigation"><Menus current={current}/><a className="nx-mobile-sales" href={destination("pricing")}>Pricing</a><a className="nx-mobile-sales" href={destination("resources")}>Resources</a><a className="nx-mobile-sales" href={sales}>Contact sales</a></nav></details>
   </div></header>;
 }

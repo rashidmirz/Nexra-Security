@@ -1,7 +1,7 @@
 export const navigation = [["Platform","platform"],["AI Worker","ai"],["Automation","automation"],["Integrations","integrations"],["Readiness","readiness"],["Industries","industries"],["Contact sales","pricing"],["Company","about"]] as const;
-export const page = (slug:string) => slug === "pricing" ? sales : "/site/"+slug+".html";
-export const sales="https://wa.me/916355955827";
-export const email="nexrasecurity@gmail.com";
+export const page = (slug:string) => "/site/"+slug+"/";
+export const sales="/site/demo/";
+export const email="sales@nexrasecurity.com";
 export const findings = [
  {asset:"Public-facing gateway",tag:"Critical",score:96},
  {asset:"Legacy web component",tag:"KEV",score:91},

@@ -1,8 +1,6 @@
-@font-face{font-family:'Nexra Display';src:url('fonts/reference-display-500.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Nexra Display';src:url('fonts/reference-display-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Nexra Body';src:url('fonts/reference-body-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Nexra Body';src:url('fonts/reference-body-600.woff2') format('woff2');font-weight:600;font-display:swap}
-html:root{--display:'Nexra Display';--body:'Nexra Body';--bg:#f8f8f8;--text:#000;--accent:#ec0000}
+html:root{--display:'Nexra Body';--body:'Nexra Body';--bg:#f8f8f8;--text:#000;--accent:#ec0000}
 body,.off-page,.nx-legacy{font-family:var(--body),Helvetica,Arial,sans-serif;background:#f8f8f8;color:#000}
 .wrap,.off-wrap{width:min(1280px,calc(100% - 80px))}
 body h1,body h2,body h3,.off-page h1,.off-page h2,.off-page h3,.nx-legacy h1,.nx-legacy h2,.nx-legacy h3{font-family:var(--display),Helvetica,Arial,sans-serif!important;font-weight:700;letter-spacing:-.5px}

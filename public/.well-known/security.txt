@@ -1,0 +1,5 @@
+Contact: mailto:security@nexrasecurity.com
+Expires: 2027-06-14T00:00:00Z
+Preferred-Languages: en
+Canonical: https://www.nexrasecurity.com/.well-known/security.txt
+Policy: https://www.nexrasecurity.com/site/trust/#disclosure
