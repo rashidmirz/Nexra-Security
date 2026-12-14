@@ -10,8 +10,7 @@
     "seo:verify": "node scripts/verify-seo.cjs",
     "test:website": "node scripts/audit-website.cjs",
     "test:newsletter": "node scripts/test-newsletter.cjs",
-    "test:contact": "node scripts/test-contact.cjs",
-    "features:verify": "node scripts/verify-feature-coverage.cjs"
+    "test:contact": "node scripts/test-contact.cjs"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.2.0",

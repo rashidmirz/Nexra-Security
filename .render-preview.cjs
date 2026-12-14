@@ -129,16 +129,6 @@ for (const file of ['site/automation.html', 'public/site/automation.html']) {
 }
 
 
-// Dedicated capability pages with source-backed availability notes.
-const {FeaturePage}=require('./components/FeaturePage.tsx');
-const {featurePages}=require('./content/feature-pages.ts');
-for(const slug of [...Object.keys(featurePages),'capabilities']){
- const styles=['inner-theme','products','offerings','site-theme','reference','audit'].map(name=>'<link rel="stylesheet" href="assets/'+name+'.css">').join('');
- const document='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexra Security</title><link rel="icon" href="assets/nexra-mark.svg">'+styles+'</head><body class="off-page"><a class="off-skip" href="#main">Skip to content</a>'+localLinks(render(SiteHeader,{current:slug}))+localLinks(render(FeaturePage,{slug}))+'<script defer src="assets/navigation.js"></script><script defer src="assets/features.js"></script></body></html>';
- fs.writeFileSync('site/'+slug+'.html',document);fs.writeFileSync('public/site/'+slug+'.html',hostedLinks(document));
-}
-fs.copyFileSync('public/site/assets/features.js','site/assets/features.js');
-
 // Render company, conversion and resource pages from the same components every build.
 const {MarketingPage}=require('./components/MarketingPage.tsx');
 const {marketing}=require('./content/marketing.ts');

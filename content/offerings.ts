@@ -349,8 +349,8 @@ for (const [slug, offering] of Object.entries(offerings)) {
   offering.detailIntro="Explore the capabilities described in the Nexra product overview. Discuss deployment scope and supported operations with the team.";
   offering.faqs=offering.faqs.map(([q,a])=>[q,a.replace(/Attack simulation is in early access[^.]*\./g,"Attack simulation includes a technique catalog, authorization and supported read-only checks.").replace(/control mapping support/gi,"control mapping support")]);
 }
-offerings.integrations.intro="Connect your security operation through 37 integration service choices, with tenant-specific credentials and connector-specific operations.";
+offerings.integrations.intro="Connect your security operation through 38 coded integration types, with tenant-specific credentials and connector-specific operations.";
 offerings.integrations.summary="Support for health testing, inbound synchronization, normalization, tickets, webhooks and outbound actions varies by connector.";
-offerings.integrations.detailIntro="Browse all 37 service choices. Review supported operations for each connection; an included connector does not imply every operation is available.";
+offerings.integrations.detailIntro="Browse all 38 types. Review supported operations for each connection; an included connector does not imply every operation is available.";
 offerings.integrations.faqs=[["Do all integrations support the same operations?","No. Health testing, inbound sync, normalization, ticket operations, webhooks and outbound actions vary by type."],["How are credentials handled?","Credentials are tenant-specific, encrypted at rest and write-only through the API. Many connectors also support scheduled synchronization, failure tracking and retries."]];
 offerings.readiness.detailIntro="Control mapping for PCI DSS, ISO 27001, SOC 2, HIPAA and NIST, with evidence requests, review, exceptions and auditor workspaces.";
