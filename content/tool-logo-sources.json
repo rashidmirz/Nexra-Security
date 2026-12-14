@@ -42,5 +42,16 @@
   "Gitleaks": "gitleaks.io",
   "Trivy": "trivy.dev",
   "Syft": "anchore.com",
-  "Prowler": "prowler.com"
+  "Prowler": "prowler.com",
+  "Tenable VM": "tenable.com",
+  "Qualys VM": "qualys.svg",
+  "Rapid7 InsightVM": "rapid7.com",
+  "Checkmarx One": "checkmarx.com",
+  "Fortify SSC": "opentext.com",
+  "Burp Suite DAST": "portswigger.net",
+  "Amazon Inspector": "aws.amazon.com",
+  "Microsoft Defender for Cloud": "azure.microsoft.com",
+  "Google Security Command Center": "cloud.google.com",
+  "CrowdStrike Falcon Spotlight": "crowdstrike.com",
+  "Zscaler Zero Trust Exchange": "zscaler.com"
 }

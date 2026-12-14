@@ -8,7 +8,7 @@ const products=[
   {slug:"platform",name:"Platform",heading:"Work from one complete picture.",description:"Bring assets, observations and ownership into a shared finding record. Trace what matters and what needs to happen next.",detail:"Asset context, risk review and remediation history"},
   {slug:"ai",name:"AI Worker",heading:"Inspect the reasoning before you act.",description:"Review recommendations alongside the source records that support them. Your authorized team decides the next action.",detail:"Source-linked recommendations and human review"},
   {slug:"automation",name:"Automation",heading:"Give every handoff a clear owner.",description:"Route findings through your rules, approvals and accountable teams. Keep the next action visible as work progresses.",detail:"Policy checks, assignment and verification"},
-  {slug:"integrations",name:"Integrations",heading:"Plan around the tools you use.",description:"38 coded integration types and agree how sources, permissions and handoffs should work in your environment.",detail:"Connector-specific sync, tickets, webhooks and actions"},
+  {slug:"integrations",name:"Integrations",heading:"Plan around the tools you use.",description:"37 integration service choices; agree how sources, permissions and handoffs should work in your environment.",detail:"Connector-specific sync, tickets, webhooks and actions"},
   {slug:"validation",name:"Validation",heading:"Know whether the fix worked.",description:"Scope authorized assessments and retain retest results. Give reviewers evidence they can follow back to the original finding.",detail:"Authorized assessments and reviewable retests"},
 ] as const;
 

@@ -6,16 +6,14 @@ import { sales } from "../content/home";
 
 const groups = [
   { label: "Products", title: "From exposure to evidence.", description: "Explore the tools that connect discovery, decisions and verified fixes.", feature: ["Explore the platform", "platform"], links: [
-    ["Platform", "platform", "Canonical exposures and verified fixes"],
-    ["Asset Inventory & CAASM", "assets", "Discovery, ownership and asset relationships"],
-    ["Scanning & Ingestion", "scanning", "12 adapters and 20+ import tools and formats"],
-    ["Risk Prioritization", "risk", "Vulnerability intelligence and business context"],
-    ["SOC & AI Security", "soc", "Events, investigations and AI governance"],
-    ["APIs & Extensibility", "developers", "REST, GraphQL and custom connectors"],
-    ["AI Worker", "ai", "Source-backed recommendations"],
-    ["Automation", "automation", "Policies, owners and next actions"],
-    ["Integrations", "integrations", "38 coded integration types"],
-    ["Validation", "validation", "Assessments, retests and reporting"],
+    ["Platform", "platform", "Exposure and remediation management"],
+    ["Command Center", "command-center", "Dashboards, trends and follow-up queues"],
+    ["Security Missions", "missions", "Objectives, scope and evidence requirements"],
+    ["AI Agents", "ai", "Governed investigation and organizational knowledge"],
+    ["Fix Center", "remediation", "Owners, changes and verification receipts"],
+    ["AI Governance", "ai-governance", "AI resources, policies and activity evidence"],
+    ["Integrations", "integrations", "37 service choices; configuration required"],
+    ["All capabilities", "capabilities", "Search every product area and detailed feature"],
   ] },
   { label: "Solutions", title: "Security for your operation.", description: "Find the right workflow for your teams, industry and review requirements.", feature: ["Explore the benefits", "benefits"], links: [
     ["Enterprise", "enterprise", "Teams, access controls and evidence"],

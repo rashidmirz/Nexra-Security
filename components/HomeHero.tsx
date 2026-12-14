@@ -14,7 +14,7 @@ export function HomeHero() {
     <div className="wrap nx-dragon-content">
       <p className="nx-dragon-eyebrow">One platform.</p>
       <h1>Expose cyber risk.<br/>Verify every fix.</h1>
-      <p className="nx-dragon-description">Unify security findings, prioritize exploitable threats, and automate remediation—from discovery to verified closure.</p>
+      <p className="nx-dragon-description">Connect security findings, AI-assisted investigation and accountable remediation—from discovery to verified closure.</p>
       <div className="nx-dragon-actions"><a className="nexra-button" href={page("demo")}>Book a demo <span aria-hidden="true">&#8599;</span></a><a href="#capabilities">Explore the platform <span aria-hidden="true">&#8594;</span></a></div>
       <p className="nx-dragon-audience">For enterprise security teams &amp; MSSPs.</p>
     </div>

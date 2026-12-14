@@ -1,0 +1,98 @@
+{
+  "source": "Owner-supplied product inventory",
+  "positioning": "AI-assisted exposure and remediation management",
+  "counts": {
+    "integrationChoices": 37,
+    "aiProviders": 4,
+    "scannerAdapters": 13,
+    "importFormats": 26,
+    "frameworks": 6
+  },
+  "placements": {
+    "A": {
+      "primary": "command-center",
+      "section": "features-a"
+    },
+    "B": {
+      "primary": "ai",
+      "section": "features-b"
+    },
+    "C": {
+      "primary": "missions",
+      "section": "features-c"
+    },
+    "D": {
+      "primary": "assets",
+      "section": "features-d"
+    },
+    "E": {
+      "primary": "platform",
+      "section": "features-e"
+    },
+    "F": {
+      "primary": "risk",
+      "section": "features-f"
+    },
+    "G": {
+      "primary": "remediation",
+      "section": "features-g"
+    },
+    "H": {
+      "primary": "automation",
+      "section": "features-h"
+    },
+    "I": {
+      "primary": "scanning",
+      "section": "features-i"
+    },
+    "J": {
+      "primary": "supply-chain",
+      "section": "features-j"
+    },
+    "K": {
+      "primary": "soc",
+      "section": "features-k"
+    },
+    "L": {
+      "primary": "ai-governance",
+      "section": "features-l"
+    },
+    "M": {
+      "primary": "endpoint",
+      "section": "features-m"
+    },
+    "N": {
+      "primary": "readiness",
+      "section": "features-n"
+    },
+    "O": {
+      "primary": "ptaas",
+      "section": "features-o"
+    },
+    "P": {
+      "primary": "reporting",
+      "section": "features-p"
+    },
+    "Q": {
+      "primary": "enterprise",
+      "section": "features-q"
+    },
+    "R": {
+      "primary": "developers",
+      "section": "features-r"
+    }
+  },
+  "notPublicProof": [
+    "Internal QA organization names and infrastructure URLs",
+    "Internal observation reduction metrics",
+    "API and dashboard page counts",
+    "Unverified customer outcomes"
+  ],
+  "upcoming": [
+    "Workflow Resume fix",
+    "Offline PyPI component review",
+    "Experimental AI Shield detection enhancements",
+    "AI Shield review-quality measurements",
+    "AI gateway review interface changes"
+  ]
+}

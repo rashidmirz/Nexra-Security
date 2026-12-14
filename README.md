@@ -62,3 +62,8 @@ Demo and partner enquiries POST to `/api/contact/`. The fixed sender and recipie
 Run `npm run test:contact` for mocked delivery, validation, body-limit, consent and abuse-control tests (no emails sent). The in-memory rate limiter is best-effort per instance, not a globally durable anti-spam service. Production delivery must be checked separately with an approved real submission.
 
 Marketing and resource pages are generated from `content/marketing.ts`; product evaluation guides live in `content/product-guides.ts`. Do not edit generated HTML as the source of truth. Update a page's `lastmod` in `content/seo.json` when its substantive content changes.
+
+
+## Product feature content
+
+`content/feature-inventory.json` maps the owner-supplied inventory into 18 product areas. `content/feature-page-map.json` records placements, counts and material intentionally excluded from public proof. Dedicated product copy lives in `content/feature-pages.ts`; the current service choices live in `content/connector-catalog.json`. Keep provider choices separate from integrations, distinguish implemented features from production validation, and update deployment notes when product status changes. Run `npm run features:verify` after building to check complete coverage and prevent stale counts or internal QA claims.

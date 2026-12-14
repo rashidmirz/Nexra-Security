@@ -9,12 +9,12 @@
     "logo": "https://www.nexrasecurity.com/site/assets/nexra-logo.png",
     "email": "sales@nexrasecurity.com",
     "telephone": "+916355955827",
-    "description": "India-based cybersecurity company serving enterprise security teams and managed service providers worldwide with exposure management and security workflows."
+    "description": "AI-assisted exposure and remediation management for enterprise security teams and MSSPs, with additional security operations and governance capabilities."
   },
   "pages": {
     "index": {
       "title": "CTEM Platform: Expose Risk, Verify Fixes | Nexra Security",
-      "description": "Nexra Security is a cybersecurity company offering a CTEM platform for asset discovery, vulnerability prioritization and remediation for enterprises and MSSPs.",
+      "description": "Nexra connects security findings, AI-assisted investigation, accountable remediation and verification evidence for enterprise security teams and MSSPs.",
       "lastmod": "2026-12-14"
     },
     "platform": {
@@ -49,7 +49,7 @@
     },
     "integrations": {
       "title": "Cybersecurity Tools & Integrations | Nexra Security",
-      "description": "Explore 38 coded Nexra integration types across ticketing, cloud, code and security tools. Review supported capabilities for each connector.",
+      "description": "Explore 37 Nexra integration service choices across ticketing, cloud, code and security tools. Review supported capabilities for each connector.",
       "lastmod": "2026-12-14"
     },
     "validation": {
@@ -155,6 +155,46 @@
     "mssp": {
       "title": "Exposure Management for MSSPs | Nexra Security",
       "description": "Evaluate Nexra for managed security services, with client boundaries, delegated permissions, remediation ownership and reviewable evidence across engagements.",
+      "lastmod": "2026-12-14"
+    },
+    "command-center": {
+      "title": "Security Command Center & Dashboards | Nexra Security",
+      "description": "Explore configurable security dashboards, risk trends, SLA tracking and mission follow-up queues. Review coverage against your connected operational data.",
+      "lastmod": "2026-12-14"
+    },
+    "missions": {
+      "title": "Security Missions: Scope, Approvals & Evidence | Nexra",
+      "description": "Define outcome-based security missions with authorization boundaries, budgets, human review and evidence requirements. Evaluate the workflow for your environment.",
+      "lastmod": "2026-12-14"
+    },
+    "remediation": {
+      "title": "Fix Center: Remediation & Verification | Nexra Security",
+      "description": "Coordinate common fixes, ownership, patch review and retest evidence in Nexra. External ticket and pull-request actions depend on configured integrations.",
+      "lastmod": "2026-12-14"
+    },
+    "supply-chain": {
+      "title": "SBOM & Software Supply-Chain Security | Nexra Security",
+      "description": "Explore SBOM inventory, component and version impact, dependency relationships and release comparisons with source evidence and ecosystem coverage notes.",
+      "lastmod": "2026-12-14"
+    },
+    "ai-governance": {
+      "title": "AI Security, Gateway & Governance | Nexra Security",
+      "description": "Review AI inventory, prompt and output policies, sensitive-data handling and approved tool execution. Explore tested capabilities and deployment requirements.",
+      "lastmod": "2026-12-14"
+    },
+    "endpoint": {
+      "title": "Endpoint, Zero Trust & Data Policies | Nexra Security",
+      "description": "Evaluate Nexra endpoint, access and data-policy capabilities. Partial implementation requires device enrollment, connectors, enforcement and telemetry validation.",
+      "lastmod": "2026-12-14"
+    },
+    "reporting": {
+      "title": "Security Reports & Evidence Sharing | Nexra Security",
+      "description": "Explore executive, technical and mission evidence reports, versioned templates and controlled sharing. Review configuration and delivery validation requirements.",
+      "lastmod": "2026-12-14"
+    },
+    "capabilities": {
+      "title": "Explore All Security Platform Capabilities | Nexra",
+      "description": "Search Nexra capabilities across exposure management, AI, remediation, supply chain, security operations and governance. Review availability for each product area.",
       "lastmod": "2026-12-14"
     }
   },
