@@ -1,0 +1,154 @@
+{
+  "D": [
+    "Reconciling an asset",
+    [
+      "Collect",
+      "Gather asset records from connected sources."
+    ],
+    [
+      "Match",
+      "Compare identifiers and reconcile overlapping records."
+    ],
+    [
+      "Assign",
+      "Associate the asset with its owner."
+    ],
+    [
+      "Monitor",
+      "Review drift as new observations arrive."
+    ]
+  ],
+  "E": [
+    "How observations become one finding",
+    [
+      "Observe",
+      "Retain each tool’s original observation."
+    ],
+    [
+      "Normalize",
+      "Map source fields to a common finding model."
+    ],
+    [
+      "Correlate",
+      "Use fingerprints to group matching observations."
+    ],
+    [
+      "Review",
+      "Inspect conflicting evidence and trace fields to their source."
+    ]
+  ],
+  "F": [
+    "How a finding gets its priority",
+    [
+      "Severity",
+      "Start with the technical evidence and CVSS."
+    ],
+    [
+      "Threat context",
+      "Consider EPSS probability and known exploitation."
+    ],
+    [
+      "Business impact",
+      "Factor in the affected asset and customer-defined weights."
+    ],
+    [
+      "Prioritize",
+      "Use the resulting score to order remediation work."
+    ]
+  ],
+  "H": [
+    "From trigger to accountable action",
+    [
+      "Trigger",
+      "Start on an event, schedule or manual request."
+    ],
+    [
+      "Evaluate",
+      "Check conditions and choose a branch."
+    ],
+    [
+      "Approve",
+      "Route gated steps to the designated reviewer."
+    ],
+    [
+      "Record",
+      "Track the action, outcome and any retry in the run history."
+    ]
+  ],
+  "J": [
+    "Tracing a component to an application",
+    [
+      "Import",
+      "Read a CycloneDX or SPDX bill of materials."
+    ],
+    [
+      "Identify",
+      "Locate the package and version in the inventory."
+    ],
+    [
+      "Trace",
+      "Follow component relationships to affected applications."
+    ],
+    [
+      "Review impact",
+      "Use release evidence and ownership to plan follow-up."
+    ]
+  ],
+  "K": [
+    "From security event to case review",
+    [
+      "Ingest",
+      "Collect events from configured sources."
+    ],
+    [
+      "Correlate",
+      "Bring related observations into a case."
+    ],
+    [
+      "Investigate",
+      "Assign an owner and review the incident timeline."
+    ],
+    [
+      "Review response",
+      "Check the evidence and required approvals before taking action."
+    ]
+  ],
+  "N": [
+    "Following evidence through an audit",
+    [
+      "Map",
+      "Link a framework requirement to a control."
+    ],
+    [
+      "Request",
+      "Ask the responsible owner for evidence."
+    ],
+    [
+      "Review",
+      "Assess the evidence and record exceptions."
+    ],
+    [
+      "Share",
+      "Make reviewed material available in the auditor workspace."
+    ]
+  ],
+  "O": [
+    "Inside a testing engagement",
+    [
+      "Scope",
+      "Agree on assets, participants and milestones."
+    ],
+    [
+      "Document",
+      "Record findings and submit supporting evidence."
+    ],
+    [
+      "Collaborate",
+      "Discuss remediation with the customer."
+    ],
+    [
+      "Retest",
+      "Record the result and include it in the engagement report."
+    ]
+  ]
+}
