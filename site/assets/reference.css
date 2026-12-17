@@ -320,7 +320,7 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
 .capability-illustration{border:1px solid #ded8d1;border-radius:10px;overflow:hidden;background:#faf8f5;box-shadow:0 8px 28px #35241606}
 .capability-illustration picture{display:block}.capability-illustration img{display:block;width:100%;height:auto;min-height:0}
 .capability-illustration figcaption{background:#fffdfb;color:#62584d;border-top:1px solid #e4ddd5;padding:17px 24px;font-size:13px;line-height:1.65}
-@media(max-width:600px){.capability-illustration picture{overflow-x:auto}.capability-illustration img{min-width:680px;min-height:0;aspect-ratio:auto}.capability-illustration figcaption{padding:15px 18px;font-size:12px}.catalog-modules article{padding:16px}.capability-illustration{margin-bottom:24px}}
+@media(max-width:600px){.capability-illustration img{min-width:0;min-height:0;aspect-ratio:300/430}.capability-illustration figcaption{padding:15px 18px;font-size:12px}.catalog-modules article{padding:16px}.capability-illustration{margin-bottom:24px}}
 
 
 
@@ -441,3 +441,33 @@ body h3{line-height:1.3}body h1 em{font-style:normal;color:inherit}
   .nx-dragon-hero .nx-dragon-art {margin-top:36px}
   .nx-dragon-shot {transform-origin:60% 5%}
 }
+
+/* Keep artwork inside its grid track, including at high browser zoom. */
+.catalog-modules article,.capability-illustration,.capability-illustration picture{min-width:0;max-width:100%}
+.catalog-modules article,.audit-form,.audit-field{overflow-wrap:anywhere;min-width:0}
+.nx-dragon-hero .nx-dragon-overline{font-size:12px;letter-spacing:.6px;align-items:center;z-index:3}
+.nx-dragon-hero .nx-dragon-audience{font-size:14px}
+.nx-motion{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;margin:-14px 0;pointer-events:auto}
+.nx-motion input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.nx-motion span{width:10px;height:13px;box-sizing:border-box;border-inline:3px solid currentColor;pointer-events:none}
+.nx-motion input:checked+span{border:7px solid transparent;border-left:11px solid currentColor;width:0;height:0;transform:translateX(4px)}
+.nx-motion:focus-within{outline:2px solid #9e0000;outline-offset:-4px}
+.nx-dragon-hero:has(.nx-motion input:checked) :is(.nx-dragon-shot,.nx-fold-trail path,.nx-fold-eye){animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.nx-motion{display:none}}
+@media(max-width:600px){
+ .nx-dragon-hero .nx-dragon-overline{letter-spacing:0}
+ .off-local-nav{position:static!important}
+ .off-local-nav .off-wrap{flex-wrap:wrap;gap:0 16px;justify-content:center;white-space:normal}
+ .off-local-nav .off-wrap a{display:flex;align-items:center;min-height:48px;padding-block:6px}
+ .capability-illustration figcaption{font-size:14px}
+ .nx-header .nx-mobile>summary,.audit-form button,.audit-form input:not([type=checkbox]),.audit-breadcrumb a{min-height:48px}
+ .audit-form input,.audit-form textarea{font-size:16px}
+}
+@media(max-width:750px){
+ .nx-dragon-hero .nx-dragon-overline{top:0;height:56px;padding:0;letter-spacing:0}
+ .nx-dragon-hero .nx-dragon-art{margin-top:56px}
+ .catalog-modules article .capability-illustration{margin:0 0 24px}
+ .catalog-modules article .capability-illustration figcaption{letter-spacing:normal}
+}
+.audit-form .audit-field[hidden]{display:none}
+.audit-form .audit-field a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;color:#9e0000}

@@ -47,7 +47,7 @@ function RevealLine({text}: {text: string}) {
 export function HomeHero() {
   return <section className="nexra-hero nx-dragon-hero">
     <DragonArtwork/>
-    <div className="wrap nx-dragon-overline"><span>CONTINUOUS THREAT EXPOSURE MANAGEMENT</span><span>NEXRA SECURITY</span></div>
+    <div className="wrap nx-dragon-overline"><span>CONTINUOUS THREAT EXPOSURE MANAGEMENT</span><label className="nx-motion"><input type="checkbox" aria-label="Pause dragon animation"/><span aria-hidden="true"/></label></div>
     <div className="wrap nx-dragon-content">
       <p className="nx-dragon-eyebrow">One platform.</p>
       <h1>

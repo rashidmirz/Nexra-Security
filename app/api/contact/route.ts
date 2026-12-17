@@ -5,6 +5,10 @@ export const dynamic="force-dynamic";
 const mailbox="sales@nexrasecurity.com";
 const attempts=new Map<string,{count:number;until:number}>();
 function reply(request:Request,message:string,status:number){const headers={"Cache-Control":"no-store","X-Robots-Tag":"noindex"};if(request.headers.get("accept")?.includes("application/json"))return Response.json({message},{status,headers});return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexra enquiry</title><link rel="stylesheet" href="/site/assets/reference.css"><link rel="stylesheet" href="/site/assets/audit.css"></head><body><main class="off-wrap audit-hero"><h1>${status===200?"Enquiry received":"Enquiry not submitted"}</h1><p class="audit-lead">${message}</p><a href="/site/demo/">Back to the demo page</a> <a href="mailto:sales@nexrasecurity.com">Email sales</a></main></body></html>`,{status,headers:{...headers,"Content-Type":"text/html; charset=utf-8"}})}
+export function GET(){
+ return Response.json({available:Boolean(process.env.SALES_SMTP_PASSWORD?.trim())},
+  {headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
+}
 export async function POST(request:Request){
  const origin=request.headers.get("origin"),allowed=new Set(["https://www.nexrasecurity.com","https://nexrasecurity.com"]);
  if(process.env.VERCEL_URL)allowed.add("https://"+process.env.VERCEL_URL);

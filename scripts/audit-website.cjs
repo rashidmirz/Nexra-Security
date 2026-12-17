@@ -3,14 +3,15 @@ const base=process.env.AUDIT_URL||'http://localhost:8787';
 const slugs=Object.keys(require('../content/seo.json').pages);
 (async()=>{
  const browser=await require('./browser_session.cjs')();const results=[],failures=[],resources=new Set(),links=[],ids=new Map();
+ await browser.run('Page.enable');
  await browser.run('Page.addScriptToEvaluateOnNewDocument',{source:`window.__auditErrors=[];const originalConsoleError=console.error;console.error=(...args)=>{window.__auditErrors.push(args.map(String).join(' '));originalConsoleError.apply(console,args)};addEventListener('error',e=>{if(e.message)window.__auditErrors.push(e.message)});addEventListener('unhandledrejection',e=>window.__auditErrors.push(String(e.reason)));`});
  try{
-  for(const width of [1440,768,390]){
+  for(const width of [1440,1024,768,390,320]){
    await browser.run('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<768});
    for(const slug of slugs){const path=slug==='index'?'/':`/site/${slug}/`;await browser.run('Page.navigate',{url:base+path});
-    await browser.evaluate(`new Promise(r=>setTimeout(r,700))`);
+    await browser.evaluate(`new Promise(r=>setTimeout(r,450))`);
     await browser.evaluate(`Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))`);
-    const data=await browser.evaluate(`(()=>{const visible=e=>!!(e.getClientRects().length);return {title:document.title,overflow:document.documentElement.scrollWidth>innerWidth,errors:window.__auditErrors||[],h1:document.querySelectorAll('h1').length,brokenImages:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.currentSrc||i.src),ids:[...document.querySelectorAll('[id]')].map(e=>e.id),links:[...document.querySelectorAll('a[href]')].map(a=>({url:a.href,text:a.textContent.trim()})),resources:[...document.querySelectorAll('script[src],link[rel=stylesheet],img')].map(e=>e.src||e.href),unlabelled:[...document.querySelectorAll('input:not([type=hidden]):not([type=submit]),select,textarea')].filter(e=>visible(e)&&!e.labels?.length&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')).map(e=>e.name||e.id)}})()`);
+    const data=await browser.evaluate(`(()=>{const visible=e=>!!(e.getClientRects().length);return {title:document.title,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1,errors:window.__auditErrors||[],h1:document.querySelectorAll('h1').length,brokenImages:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.currentSrc||i.src),ids:[...document.querySelectorAll('[id]')].map(e=>e.id),links:[...document.querySelectorAll('a[href]')].map(a=>({url:a.href,text:a.textContent.trim()})),resources:[...document.querySelectorAll('script[src],link[rel=stylesheet],img')].map(e=>e.src||e.href),unlabelled:[...document.querySelectorAll('input:not([type=hidden]):not([type=submit]),select,textarea')].filter(e=>visible(e)&&!e.labels?.length&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')).map(e=>e.name||e.id)}})()`);
     for(const key of ['errors','brokenImages','unlabelled'])if(data[key].length)failures.push({path,width,key,details:data[key]});
     if(data.overflow||data.h1!==1)failures.push({path,width,overflow:data.overflow,h1:data.h1});
     if(width===1440){ids.set(path,new Set(data.ids));data.resources.forEach(r=>resources.add(r));data.links.forEach(l=>links.push({from:path,...l}));}

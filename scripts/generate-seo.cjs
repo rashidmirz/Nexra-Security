@@ -15,10 +15,10 @@ for (const folder of ['site','public/site']) {
    .replace(/<script\b[^>]*id="nexra-page-schema"[^>]*>[\s\S]*?<\/script>/gi,'');
   const url = urlFor(slug);
   const graph = [{ '@type':'WebPage','@id':url+'#webpage',url,name:page.title,description:page.description,inLanguage:'en',isPartOf:{'@id':seo.origin+'/#website'},about:{'@id':seo.organization['@id']}}];
-  if (slug !== 'index') graph.push(slug === 'about' ? {...seo.organization, founder:seo.founder} : seo.organization,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:seo.origin+'/'},{'@type':'ListItem',position:2,name:page.title.split(' | ')[0],item:url}]});
+  if (slug !== 'index') graph.push({'@type':'WebSite','@id':seo.origin+'/#website',url:seo.origin+'/',name:seo.organization.name,publisher:{'@id':seo.organization['@id']}},slug === 'about' ? {...seo.organization, founder:seo.founder} : seo.organization,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:seo.origin+'/'},{'@type':'ListItem',position:2,name:page.title.split(' | ')[0],item:url}]});
   const main=html.match(/<main[^>]*>[\s\S]*?<\/main>/)?.[0]||'';
   const plain=value=>value.replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&#x27;',"'").replace(/\s+/g,' ').trim();
-  const questions=[...main.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(m=>({'@type':'Question',name:plain(m[1]),acceptedAnswer:{'@type':'Answer',text:plain(m[2])}}));
+  const questions=[...main.matchAll(/<details(?![^>]*\bwf-example\b)[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(m=>({'@type':'Question',name:plain(m[1]),acceptedAnswer:{'@type':'Answer',text:plain(m[2])}}));
   if(questions.length)graph.push({'@type':'FAQPage',mainEntity:questions});
   if(slug==='platform')graph.push({'@type':'SoftwareApplication','@id':seo.origin+'/#platform',name:'Nexra Security',applicationCategory:'SecurityApplication',operatingSystem:'Web',url,description:page.description,publisher:{'@id':seo.organization['@id']}});
   const meta = '<title>'+escape(page.title)+'</title>'+
